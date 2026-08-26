@@ -9,7 +9,7 @@
  * merely styled as unavailable — `slotAvailability` is what the Server Action calls
  * before it writes anything.
  */
-import type { Clock } from "./clock.js";
+import type { Clock } from "./clock";
 import {
   addIstDays,
   formatIstDate,
@@ -19,7 +19,7 @@ import {
   SUNDAY,
   utcFromIst,
   type IstDate,
-} from "./time.js";
+} from "./time";
 
 export type SlotKind = "STANDARD_EARLY" | "STANDARD_LATE" | "SUNDAY_FEAST";
 

@@ -12,8 +12,8 @@ import {
   SUNDAY_REPLACES_STANDARD,
   windowFor,
   type SlotKind,
-} from "../../lib/slots.js";
-import { addIstDays, istDateAsUtcMidnight, istDateKey, type IstDate } from "../../lib/time.js";
+} from "../../lib/slots";
+import { addIstDays, istDateAsUtcMidnight, istDateKey, type IstDate } from "../../lib/time";
 
 export { SUNDAY_REPLACES_STANDARD };
 

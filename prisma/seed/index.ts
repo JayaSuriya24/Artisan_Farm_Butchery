@@ -10,16 +10,16 @@
  * live one cannot disagree about arithmetic (CLAUDE.md §3.1).
  */
 import "dotenv/config";
-import { db } from "../../lib/db.js";
-import { formatGrams, formatPaise, formatTenthsC } from "../../lib/money.js";
-import { quoteCart, quoteLine, type QuotedLine } from "../../lib/pricing.js";
-import { addIstDays, formatIstDate, formatIstTime, istDateKey, istDateOf, utcFromIst, type IstDate } from "../../lib/time.js";
-import { CUT_OPTIONS } from "./data/cut-options.js";
-import { FARMS } from "./data/farms.js";
-import { HUBS, PINCODE_AREAS } from "./data/hubs.js";
-import { SEED_ORDERS, type SeedOrderItem } from "./data/orders.js";
-import { PRODUCTS, type ProductSeed } from "./data/products.js";
-import { buildSlotPlans, SUNDAY_REPLACES_STANDARD, type SlotPlan } from "./slots.js";
+import { db } from "../../lib/db";
+import { formatGrams, formatPaise, formatTenthsC } from "../../lib/money";
+import { quoteCart, quoteLine, type QuotedLine } from "../../lib/pricing";
+import { addIstDays, formatIstDate, formatIstTime, istDateKey, istDateOf, utcFromIst, type IstDate } from "../../lib/time";
+import { CUT_OPTIONS } from "./data/cut-options";
+import { FARMS } from "./data/farms";
+import { HUBS, PINCODE_AREAS } from "./data/hubs";
+import { SEED_ORDERS, type SeedOrderItem } from "./data/orders";
+import { PRODUCTS, type ProductSeed } from "./data/products";
+import { buildSlotPlans, SUNDAY_REPLACES_STANDARD, type SlotPlan } from "./slots";
 
 const DRY_RUN = process.argv.includes("--dry");
 const DAYS_BACK = 3; // so the DELIVERED example order has a slot to point at

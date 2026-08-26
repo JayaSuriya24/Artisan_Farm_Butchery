@@ -11,9 +11,9 @@
  * The CHECK constraint on DeliverySlot is a backstop for code paths that forget.
  */
 import { randomUUID } from "node:crypto";
-import type { Clock } from "./clock.js";
-import type { PrismaClient } from "./generated/prisma/client.js";
-import { slotAvailability, type SlotLike } from "./slots.js";
+import type { Clock } from "./clock";
+import type { PrismaClient } from "./generated/prisma/client";
+import { slotAvailability, type SlotLike } from "./slots";
 
 export const RESERVATION_TTL_MS = 10 * 60_000; // 10 minutes
 

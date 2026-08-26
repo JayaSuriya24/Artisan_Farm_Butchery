@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatGrams, formatPaise, formatPaiseSigned, formatTenthsC } from "../lib/money.js";
+import { formatGrams, formatPaise, formatPaiseSigned, formatTenthsC } from "../lib/money";
 import {
   checkQuotedTotal,
   DELIVERY_FEE_PAISE,
@@ -8,8 +8,8 @@ import {
   quoteLine,
   TAX_RATE_BPS,
   type QuotedLine,
-} from "../lib/pricing.js";
-import { CUT_OPTIONS } from "../prisma/seed/data/cut-options.js";
+} from "../lib/pricing";
+import { CUT_OPTIONS } from "../prisma/seed/data/cut-options";
 
 const cut = (code: string) => {
   const found = CUT_OPTIONS.find((c) => c.code === code);

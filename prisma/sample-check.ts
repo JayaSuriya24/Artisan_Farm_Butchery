@@ -10,8 +10,8 @@
  * Run `pnpm db:seed` first.
  */
 import "dotenv/config";
-import { db } from "../lib/db.js";
-import { formatPaise, formatTenthsC } from "../lib/money.js";
+import { db } from "../lib/db";
+import { formatPaise, formatTenthsC } from "../lib/money";
 
 const heading = (text: string) => `\n${text}\n${"-".repeat(text.length)}`;
 

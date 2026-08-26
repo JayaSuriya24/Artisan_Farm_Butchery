@@ -12,7 +12,7 @@ import {
   istWeekdayOf,
   SUNDAY,
   utcFromIst,
-} from "../lib/time.js";
+} from "../lib/time";
 
 describe("the assumption this module rests on", () => {
   it("treats IST as a fixed UTC+05:30", () => {

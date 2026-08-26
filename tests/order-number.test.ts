@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { generateOrderNumber, isOrderNumber } from "../lib/order-number.js";
+import { generateOrderNumber, isOrderNumber } from "../lib/order-number";
 
 describe("order numbers", () => {
   it("matches the AFB-XXXX-NNNN shape", () => {

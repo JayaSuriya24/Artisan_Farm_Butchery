@@ -7,17 +7,17 @@
  * file while proving nothing about production.
  */
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
-import { fixedClock } from "../../lib/clock.js";
+import { fixedClock } from "../../lib/clock";
 import {
   convertReservation,
   expireReservations,
   releaseReservation,
   reserveSlot,
   RESERVATION_TTL_MS,
-} from "../../lib/reservations.js";
-import { cutoffFor, opensAtFor, windowFor } from "../../lib/slots.js";
-import { istDateAsUtcMidnight } from "../../lib/time.js";
-import { makeTestClient, TEST_DATABASE_URL } from "../setup/test-db.js";
+} from "../../lib/reservations";
+import { cutoffFor, opensAtFor, windowFor } from "../../lib/slots";
+import { istDateAsUtcMidnight } from "../../lib/time";
+import { makeTestClient, TEST_DATABASE_URL } from "../setup/test-db";
 
 const SERVICE_DATE = { year: 2026, month: 8, day: 27 }; // a Thursday
 const CAPACITY = 40;

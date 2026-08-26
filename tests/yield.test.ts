@@ -6,8 +6,8 @@ import {
   netGrams,
   weightVariance,
   WEIGHT_TOLERANCE_BPS,
-} from "../lib/yield.js";
-import { CUT_OPTIONS } from "../prisma/seed/data/cut-options.js";
+} from "../lib/yield";
+import { CUT_OPTIONS } from "../prisma/seed/data/cut-options";
 
 const byCode = (code: string) => {
   const found = CUT_OPTIONS.find((c) => c.code === code);

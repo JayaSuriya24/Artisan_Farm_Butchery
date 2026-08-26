@@ -6,8 +6,8 @@
  * snapshots the cut inline precisely so history survives a catalogue change.
  */
 import "dotenv/config";
-import { db } from "../../lib/db.js";
-import { CUT_OPTIONS } from "../seed/data/cut-options.js";
+import { db } from "../../lib/db";
+import { CUT_OPTIONS } from "../seed/data/cut-options";
 
 const current = new Set(CUT_OPTIONS.map((c) => c.code));
 const retired = (await db.cutOption.findMany()).filter((c) => !current.has(c.code));

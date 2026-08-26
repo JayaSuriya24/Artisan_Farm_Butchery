@@ -8,7 +8,7 @@
  * Everything here is integer paise in and integer paise out. No floats survive a
  * function boundary; the only division is inside a Math.round.
  */
-import { BPS_ONE, composeYieldBps, netGrams } from "./yield.js";
+import { BPS_ONE, composeYieldBps, netGrams } from "./yield";
 
 const GRAMS_PER_KG = 1000;
 

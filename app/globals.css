@@ -1,26 +1,124 @@
 @import "tailwindcss";
 
-/* CLAUDE.md §6 — the palette lives here as real CSS custom properties so the
-   semantic-colour rule (scripts/lint-tokens.mjs) can be enforced by grep. */
+/* ============================================================================
+   Artisan Farm Butchery — design tokens (CLAUDE.md §6)
+
+   The reference world is a working butchery: enamel and stainless steel, kraft
+   paper, ice, hand-stamped tags. Not a farmhouse Pinterest board.
+
+   Two of these colours are SEMANTIC, not decorative:
+     --color-cold-blue   temperature and cold-chain facts, nothing else
+     --color-stamp-gold  certification stamps, nothing else
+   scripts/lint-tokens.mjs fails the build if either escapes the two components
+   allowed to use them. The rule is only real because it is mechanical.
+   ========================================================================== */
+
 @theme {
+  /* Surfaces and ink */
   --color-slate-black: #14161a;
   --color-steel: #2b3138;
   --color-steel-line: #3d454e;
+  --color-steel-raised: #333b43;
   --color-kraft: #ede4d3;
+  --color-kraft-shade: #ddd1ba;
   --color-kraft-ink: #3a3128;
   --color-ivory: #f7f4ee;
+
+  /* Brand and state */
   --color-burgundy: #7a2231;
   --color-burgundy-hover: #8e2a3b;
+  --color-burgundy-quiet: #2a1519;
+  --color-danger: #c0523f;
+
+  /* Semantic only */
   --color-cold-blue: #4e90ae;
   --color-stamp-gold: #b08d57;
-  --color-danger: #c0523f;
+
+  /* Type. Fraunces is variable on an optical-size axis, so one family covers a
+     56px hero and a 20px product name without the small sizes going spindly.
+     IBM Plex Mono carries every weight, temperature, batch code and price —
+     tabular by construction, so the net-weight counter cannot jitter.
+     Noto Sans Tamil is set one step larger than adjacent Latin; Tamil glyphs
+     read optically smaller at the same point size. */
+  --font-display: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SF Mono", Menlo, monospace;
+  --font-tamil: var(--font-noto-tamil), var(--font-inter), sans-serif;
+
+  /* 8pt grid. 4 is permitted inside dense controls only. */
+  --spacing: 0.25rem;
+
+  /* Paper has no radius; controls have almost none. */
+  --radius-control: 2px;
+  --radius-card: 4px;
+
+  --ease-out-quiet: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* Derived ink levels. Named, so nobody reaches for a raw rgba in a component. */
+:root {
+  --ink-primary: var(--color-ivory);
+  --ink-secondary: rgb(247 244 238 / 0.72);
+  --ink-tertiary: rgb(247 244 238 / 0.46);
+  --ink-on-kraft: var(--color-kraft-ink);
+  --ink-on-kraft-quiet: rgb(58 49 40 / 0.66);
+
+  color-scheme: dark;
 }
 
 html {
-  color-scheme: dark;
+  background: var(--color-slate-black);
 }
 
 body {
   background: var(--color-slate-black);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-synthesis-weight: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Prices, weights, temperatures and batch codes never reflow as they update. */
+.tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Tamil, one step up. Applied through a class so it cannot be forgotten by hand. */
+.ta {
+  font-family: var(--font-tamil);
+  font-size: 1.12em;
+  line-height: 1.5;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.011em;
+}
+
+/* Visible keyboard focus everywhere, on the ground the element actually sits on. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-ivory);
+  outline-offset: 2px;
+  border-radius: var(--radius-control);
+}
+
+::selection {
+  background: var(--color-burgundy);
   color: var(--color-ivory);
+}
+
+/* Motion: 150ms for hover and focus, 250ms for panels. One orchestrated moment —
+   the net-weight number counting as the customizer updates — and nothing else. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

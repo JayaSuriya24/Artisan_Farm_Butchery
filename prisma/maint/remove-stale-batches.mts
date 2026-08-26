@@ -9,7 +9,7 @@
  * provenance must outlive a catalogue change.
  */
 import "dotenv/config";
-import { db } from "../../lib/db.js";
+import { db } from "../../lib/db";
 
 const KEEP_PATTERN = /^[A-Z]{3}-\d{4}-X?[0-9A-Z]{3}$/;
 

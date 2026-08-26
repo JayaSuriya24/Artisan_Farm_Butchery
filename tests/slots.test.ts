@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fixedClock } from "../lib/clock.js";
+import { fixedClock } from "../lib/clock";
 import {
   countdownParts,
   cutoffFor,
@@ -17,8 +17,8 @@ import {
   windowFor,
   type SlotKind,
   type SlotLike,
-} from "../lib/slots.js";
-import { istWeekdayOf, SUNDAY, utcFromIst } from "../lib/time.js";
+} from "../lib/slots";
+import { istWeekdayOf, SUNDAY, utcFromIst } from "../lib/time";
 
 const THU = { year: 2026, month: 8, day: 27 }; // a Thursday
 const SUN = { year: 2026, month: 8, day: 30 }; // a Sunday

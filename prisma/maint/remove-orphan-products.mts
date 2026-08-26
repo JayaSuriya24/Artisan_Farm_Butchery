@@ -7,8 +7,8 @@
  * references, because an OrderItem's provenance must outlive a catalogue tidy-up.
  */
 import "dotenv/config";
-import { db } from "../../lib/db.js";
-import { PRODUCTS } from "../seed/data/products.js";
+import { db } from "../../lib/db";
+import { PRODUCTS } from "../seed/data/products";
 
 const seeded = new Set(PRODUCTS.map((p) => p.slug));
 const all = await db.product.findMany({ include: { _count: { select: { cutOptions: true, batches: true } } } });
