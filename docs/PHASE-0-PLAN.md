@@ -251,7 +251,7 @@ Farm names are fictional operations placed in real villages; no real business is
 | 0 | Recon and plan | This document. **Stop.** | — |
 | 1 | Scaffold + schema + migration | ✅ Done — Postgres up, 2 migrations applied, 24 sample rows + 6 constraint probes printed | — |
 | 2 | Seed data | ✅ Done — 14 products, 3 farms, 21 pincodes, 99 slots, 4 orders; Studio serves | — |
-| 3 | Domain logic + tests | `lib/slots.ts`, Vitest suite, concurrency test. pricing/yield/time/money landed early in phase 2 | OQ-11 |
+| 3 | Domain logic + tests | ✅ Done — 119 tests green, incl. 50-against-40 concurrency on real Postgres | — |
 | 4 | Design system + PDP vertical slice | Tokens, primitives, PDP end to end | OQ-15 |
 | 5 | Catalog, pincode guard, batch passport | Browsing flow complete | OQ-5 |
 | 6 | Cart drawer + slot picker | Selection flow complete | — |

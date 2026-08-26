@@ -213,3 +213,21 @@ would rather show one band across the whole catalogue.
 Every price in `prisma/seed/data/products.ts` is my estimate of Chennai boutique retail
 for 2026, in the same category as the yield factors of OQ-4. Nothing here came from the
 business.
+
+---
+
+## Phase 3 notes
+
+### OQ-11 — Sunday windows · PROCEEDING ON THE STATED ASSUMPTION
+Still unanswered, so `SUNDAY_REPLACES_STANDARD = true` in `lib/slots.ts`: a Sunday
+carries only the Feast. A test asserts the consequence that actually matters — a single
+service morning never advertises two different cutoffs. Flipping the constant switches
+the behaviour in both the seed generator and the runtime engine, since they now share
+one rule set.
+
+### OQ-19 — Cutoff boundary is exclusive · DECIDED, confirm
+At exactly 21:00:00.000 IST a standard slot is closed, not open. The spec says "cutoff
+21:00" without saying which side the boundary falls on. Exclusive is the safer reading:
+a customer tapping at the stroke of the cutoff gets an honest refusal rather than a race
+against the server's clock, and the butchery's cut-off list is fixed the moment the
+clock strikes rather than a second later.

@@ -21,7 +21,9 @@
     "db:studio": "prisma studio",
     "db:seed": "tsx prisma/seed/index.ts",
     "lint:tokens": "node scripts/lint-tokens.mjs",
-    "db:verify": "tsx prisma/sample-check.ts"
+    "db:verify": "tsx prisma/sample-check.ts",
+    "test:db": "vitest run tests/db",
+    "test:unit": "vitest run --exclude 'tests/db/**'"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.0",
