@@ -310,3 +310,44 @@ made it legible where it had to be.
 
 ### OQ-15 — still the only thing blocking a complete build
 The six Tamil terms for `FAT_TRIM` and `BONE_RATIO`. Everything else is shipped.
+
+---
+
+## Copy round — 2026-08-26
+
+### OQ-21 — "live cold-chain history" · CHANGED, confirm
+The supplied home-page copy read "…safety lab clearance, and live cold-chain history."
+OQ-5 settled that a batch carries **one recorded reading with a timestamp**, not a feed
+and not a history. The page now says "the temperature it has been held at since", which
+is what the passport can actually show.
+
+To use the original wording honestly, one of these has to happen first:
+(a) `Batch` gains a temperature *series* rather than a single `currentTempC`, or
+(b) the reading becomes a live feed, which is the option explicitly declined at OQ-5.
+Say the word and I will restore the phrase — it is a one-line change — but the page
+would then be promising something the batch passport underneath it cannot evidence.
+
+### OQ-22 — Casual Tamil on the home page · WRITTEN BY ME, needs a native reader
+Requested directly, so written rather than deferred. Spoken register, with the English
+loanwords a Chennai speaker would actually use (பேட்ச் பாஸ்போர்ட், லேப், டெலிவரி):
+
+> **கறிக்கு ஒரு பேரு, ஒரு பண்ணை, ஒரு வெட்டுன நேரம்.**
+>
+> ஒவ்வொரு ஆர்டரோடயும் ஒரு பேட்ச் பாஸ்போர்ட் வரும் — எந்த பண்ணை, என்ன தீவனம், எப்போ
+> வெட்டுனோம், லேப் சான்று, எவ்வளவு குளிர்ல வெச்சிருக்கோம், எல்லாமே அதுல இருக்கும். உங்க
+> சமையலுக்கு எப்படி வேணுமோ அப்படியே வெட்டி, சென்னை முழுக்க காலை 9 மணிக்கு முன்னாடி டெலிவரி.
+
+Choices worth a second opinion: **வெட்டுன நேரம்** for "harvest time" — the everyday
+butchery word, chosen over a literal rendering of "harvest"; **தீவனம்** for feed, which
+is standard but slightly formal against the rest, where **தீனி** would be more colloquial;
+and **எவ்வளவு குளிர்ல வெச்சிருக்கோம்** for cold chain, phrased as a plain question
+rather than a calque of "cold chain", which has no natural Tamil equivalent.
+
+This does not close OQ-15 — the six cut-option terms are still needed.
+
+### OQ-23 — `.ta` overrides Tailwind size utilities · FIXED, now mechanical
+`.ta` sets `font-size: 1.12em` and is declared after Tailwind's utilities, so a `text-*`
+class on the same element was silently discarded. The first bilingual heading rendered
+Tamil *smaller* than the English beneath it — the exact inversion of the rule in §6.
+Sizes now sit on the container and `.ta` scales from them, and
+`scripts/lint-tokens.mjs` fails the build if the two are ever combined again.

@@ -30,7 +30,9 @@ export const metadata: Metadata = {
     template: "%s · Artisan Farm Butchery",
   },
   description:
-    "Single-origin, antibiotic-free poultry and mutton from named Tamil Nadu farms, cut to your kitchen's specification and delivered in early-morning cold-chain windows across Chennai.",
+    "Meat with a name, a farm, and a harvest time. Every order carries a batch passport: the farm of origin, diet, " +
+    "harvest timestamp, safety lab clearance, and the temperature it has been held at since. Cut to your kitchen's " +
+    "exact specification and delivered across Chennai before 9:00 AM.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

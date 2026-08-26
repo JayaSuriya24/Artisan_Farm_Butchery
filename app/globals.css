@@ -99,7 +99,13 @@ body {
   font-feature-settings: "tnum" 1;
 }
 
-/* Tamil, one step up. Applied through a class so it cannot be forgotten by hand. */
+/* Tamil, one step up. Applied through a class so it cannot be forgotten by hand.
+   The size is RELATIVE on purpose: it scales from whatever the parent is set to, so
+   the "one step larger than the adjacent Latin" relationship survives every
+   breakpoint without being restated. The consequence is that this rule sits after
+   Tailwind's utilities at equal specificity and therefore BEATS a text-* class put on
+   the same element — so size the parent, never the Tamil node.
+   scripts/lint-tokens.mjs fails the build if the two are combined. */
 .ta {
   font-family: var(--font-tamil);
   font-size: 1.12em;
