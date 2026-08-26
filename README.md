@@ -54,7 +54,7 @@ notification intents are written to the database and logged, per the brief.
 | `pnpm lint` | ESLint, plus the semantic-colour check, plus the contrast check. |
 | `pnpm lint:tokens` | Fails if `--cold-blue` or `--stamp-gold` is used outside the two components allowed to. |
 | `pnpm lint:contrast` | Computes WCAG ratios for all 21 token pairs and fails below threshold. |
-| `pnpm test` | Vitest: pricing, yield, slots, time, order numbers, and the DB concurrency suite. |
+| `pnpm test` | Vitest, 210 tests: pricing, yield, slots, time, money, clock, schemas, payments, order numbers, plus the DB concurrency and read-model suites. |
 | `pnpm db:up` / `db:down` | Docker Postgres. |
 | `pnpm db:migrate` / `db:generate` / `db:studio` | Prisma. |
 | `pnpm db:seed` | Full seed. Add `--dry` to print the preview and write nothing. |
@@ -65,7 +65,7 @@ notification intents are written to the database and logged, per the brief.
 ```
 pnpm typecheck   # zero errors
 pnpm lint        # clean
-pnpm test        # 119 passing
+pnpm test        # 210 passing
 pnpm build       # clean production build
 ```
 

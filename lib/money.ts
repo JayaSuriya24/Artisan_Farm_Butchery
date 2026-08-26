@@ -37,10 +37,21 @@ export function formatPaiseSigned(paise: number): string {
   return `${paise > 0 ? "+" : "−"}${formatPaise(Math.abs(paise))}`;
 }
 
-/** 1240 -> "1.24 kg"; 820 -> "820 g". Weights are integer grams throughout. */
+const GRAMS = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
+
+/**
+ * 1240 -> "1.24 kg"; 820 -> "820 g"; 1005 -> "1,005 g".
+ *
+ * Kilograms only when the value divides evenly into two decimal places. An earlier
+ * version rendered 1005 g as "1.00 kg" — visually identical to a flat kilo, with five
+ * grams rounded out of sight. Net weights come off the yield chain as arbitrary grams
+ * and land on the "you receive approx." line, so that was a number the customer could
+ * be shown and not be told. Grams are the unit of truth here; kilograms are a
+ * convenience, and only when they cost nothing.
+ */
 export function formatGrams(grams: number): string {
   if (!Number.isInteger(grams)) throw new Error(`formatGrams expects integer grams, got ${grams}`);
-  if (grams < 1000) return `${grams} g`;
+  if (grams < 1000 || grams % 10 !== 0) return `${GRAMS.format(grams)} g`;
   const kg = grams / 1000;
   return `${kg.toFixed(kg % 1 === 0 ? 0 : 2)} kg`;
 }
