@@ -13,6 +13,13 @@
 import { randomUUID } from "node:crypto";
 import type { Clock } from "./clock";
 import type { PrismaClient } from "./generated/prisma/client";
+
+/**
+ * Anything that can run raw SQL: the root client, or a transaction client. These
+ * helpers use nothing else, and saying so lets convertReservation be called from
+ * inside $transaction without a cast.
+ */
+type RawExecutor = Pick<PrismaClient, "$queryRawUnsafe">;
 import { RESERVATION_TTL_MS, slotAvailability, type SlotLike } from "./slots";
 
 export { RESERVATION_TTL_MS };
@@ -78,7 +85,7 @@ export async function reserveSlot(
  * double release cannot decrement twice.
  */
 export async function releaseReservation(
-  client: PrismaClient,
+  client: RawExecutor,
   token: string,
   clock: Clock,
 ): Promise<{ released: boolean }> {
@@ -105,7 +112,7 @@ export async function releaseReservation(
  * capacity arithmetic happens here — only the status and the link.
  */
 export async function convertReservation(
-  client: PrismaClient,
+  client: RawExecutor,
   token: string,
   orderId: string,
   clock: Clock,
@@ -127,7 +134,7 @@ export async function convertReservation(
  * the status guard means a reservation can only be counted out once.
  */
 export async function expireReservations(
-  client: PrismaClient,
+  client: RawExecutor,
   clock: Clock,
 ): Promise<{ expired: number; slotsAdjusted: number }> {
   const now = clock.now();
