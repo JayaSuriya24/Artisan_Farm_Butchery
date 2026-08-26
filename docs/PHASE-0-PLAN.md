@@ -249,10 +249,10 @@ Farm names are fictional operations placed in real villages; no real business is
 | # | Phase | Ends with | Blocked by |
 | --- | --- | --- | --- |
 | 0 | Recon and plan | This document. **Stop.** | — |
-| 1 | Scaffold + schema + migration | Docker Postgres up, migration applied, ~20 sample rows printed | OQ-1, 2, 4, 5, 6 |
-| 2 | Seed data | Full seed, Prisma Studio browsable | OQ-3 (soft) |
-| 3 | Domain logic + tests | pricing/yield/slots/time green, concurrency test passes | OQ-7, 8 |
-| 4 | Design system + PDP vertical slice | Tokens, primitives, PDP end to end | — |
+| 1 | Scaffold + schema + migration | ✅ Done — Postgres up, 2 migrations applied, 24 sample rows + 6 constraint probes printed | — |
+| 2 | Seed data | Full seed, Prisma Studio browsable | OQ-3 (soft), OQ-9, OQ-10 |
+| 3 | Domain logic + tests | pricing/yield/slots/time green, concurrency test passes | OQ-11 |
+| 4 | Design system + PDP vertical slice | Tokens, primitives, PDP end to end | OQ-15 |
 | 5 | Catalog, pincode guard, batch passport | Browsing flow complete | OQ-5 |
 | 6 | Cart drawer + slot picker | Selection flow complete | — |
 | 7 | Checkout + mock payment + confirmation | Purchase flow complete | OQ-6 |

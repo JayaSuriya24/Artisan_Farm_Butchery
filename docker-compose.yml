@@ -1,0 +1,24 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: afb-postgres
+    restart: unless-stopped
+    # 5433 on the host: a Homebrew postgres@16 is already installed on this machine
+    # and would collide on 5432.
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: afb
+      POSTGRES_PASSWORD: afb_dev_only
+      POSTGRES_DB: afb
+    volumes:
+      - afb-pgdata:/var/lib/postgresql/data
+      - ./docker/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U afb -d afb"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  afb-pgdata:

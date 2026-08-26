@@ -148,3 +148,32 @@ requires it. Say so if you want OTP on every order.
 The pincode guard's notify-me has nowhere specified to go. **Assumption:** it writes a
 `NotificationEvent` row (type `PINCODE_WAITLIST`, carrying pincode + phone) rather than a new
 model, since §2 already routes all notification intents there and §5 forbids scope invention.
+
+---
+
+## Found while building phase 1
+
+### OQ-14 — `livestockAgeMonths` cannot describe a broiler honestly · DECIDED, confirm
+§4 specifies `livestockAgeMonths` as an integer. A broiler is slaughtered at 38–42 days,
+which rounds to "1 month" — and the batch passport is the transparency pillar, so a bird
+41 days old must not be labelled the same as one 60 days old.
+
+**Built as:** `Batch.livestockAgeDays Int`, with the display layer choosing the honest unit
+per species — days for broiler, months for goat, lamb and country chicken. This renames a
+field the spec named, which is why it is flagged rather than assumed silently. Say the word
+and I will restore `livestockAgeMonths`.
+
+### OQ-15 — No Tamil labels exist for the FAT_TRIM and BONE_RATIO groups · BLOCKING Phase 4
+§3.3 fixes the Tamil for the six `CULINARY_STYLE` options and forbids inventing new terms.
+It gives no Tamil at all for `LEAN`, `BALANCED`, `RICH`, `STANDARD`, `EXTRA_MARROW` or
+`BONELESS` — but the cut builder shows all three groups side by side, so two of them would
+sit there in English while the first is bilingual.
+
+**Built as:** `CutOption.labelTa` is nullable and those six rows carry `null`, rendering
+English-only. I drafted Tamil for them, then removed it: a guessed label is precisely the
+tell §6 warns about, and worse than no label. I need the six terms from you, or your
+decision that those two groups stay English.
+
+### OQ-16 — Delivery fee and minimum order value · ASSUMED (carried from OQ-6)
+Still unanswered. Proceeding on flat ₹49, waived above ₹1,500 subtotal, no minimum, all as
+config constants.

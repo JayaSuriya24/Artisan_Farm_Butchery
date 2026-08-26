@@ -1,0 +1,404 @@
+// Artisan Farm Butchery — see CLAUDE.md for the binding spec.
+//
+// Two integer conventions run through this schema, and neither is negotiable:
+//   * all money is integer PAISE (CLAUDE.md §3.1)
+//   * all temperatures are integer TENTHS OF A DEGREE CELSIUS (31 = 3.1 °C)
+// Floats appear nowhere. Formatting happens at the display edge only.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------------------------------------------------------------- enums
+
+enum Species {
+  GOAT
+  LAMB
+  COUNTRY_CHICKEN
+  BROILER
+  EGG
+}
+
+enum PricingBasis {
+  GROSS // customer chooses uncleaned weight and pays on it — poultry
+  NET   // customer chooses dressed weight and pays on it — mutton
+  COUNT // priced per unit — eggs, no cut options (enforced below)
+}
+
+enum CutGroup {
+  CULINARY_STYLE
+  FAT_TRIM
+  BONE_RATIO
+}
+
+enum AntibioticResidue {
+  NONE_DETECTED
+}
+
+enum SlotKind {
+  STANDARD_EARLY // 06:00–07:30 IST
+  STANDARD_LATE  // 07:30–09:00 IST
+  SUNDAY_FEAST   // 06:00–08:30 IST
+}
+
+enum ReservationStatus {
+  HELD
+  CONVERTED
+  RELEASED
+  EXPIRED
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  CONFIRMED
+  IN_BUTCHERY
+  OUT_FOR_DELIVERY
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  UPI
+  CARD
+  NETBANKING
+  COD
+}
+
+enum NotificationType {
+  OTP
+  ORDER_CONFIRMED
+  IN_BUTCHERY
+  OUT_FOR_DELIVERY
+  DELIVERED
+  WEIGHT_ADJUSTMENT
+  PINCODE_WAITLIST
+}
+
+enum NotificationChannel {
+  SMS
+  WHATSAPP
+}
+
+enum NotificationStatus {
+  PENDING
+  LOGGED
+  FAILED
+}
+
+// ---------------------------------------------------------------- geography
+
+model Hub {
+  id               String   @id @default(cuid())
+  code             String   @unique // ADYAR, ANNA_NAGAR, OMR
+  name             String
+  addressLine      String
+  standardCapacity Int      @default(40)
+  sundayCapacity   Int      @default(90)
+  isActive         Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  pincodeAreas PincodeArea[]
+  slots        DeliverySlot[]
+  orders       Order[]
+}
+
+model PincodeArea {
+  id             String  @id @default(cuid())
+  // Unique, not merely indexed: the pincode gate must resolve to exactly one hub.
+  // If a pincode ever needs to split across hubs this becomes a decision, not a bug.
+  pincode        String  @unique
+  areaName       String
+  hubId          String
+  transitMinutes Int
+  isServiceable  Boolean @default(true)
+  codEnabled     Boolean @default(true)
+
+  hub Hub @relation(fields: [hubId], references: [id], onDelete: Restrict)
+
+  @@index([hubId])
+}
+
+// ---------------------------------------------------------------- provenance
+
+model Farm {
+  id              String   @id @default(cuid())
+  code            String   @unique
+  name            String
+  village         String
+  district        String
+  state           String   @default("Tamil Nadu")
+  establishedYear Int?
+  practices       String[]
+  story           String
+  createdAt       DateTime @default(now())
+
+  batches Batch[]
+}
+
+model Batch {
+  id                 String   @id @default(cuid())
+  batchCode          String   @unique
+  productId          String
+  farmId             String
+  // Stored in DAYS, displayed in whatever unit is honest for the species.
+  // A 40-day broiler rounds to "1 month", which the batch passport must not claim.
+  // See OQ-14.
+  livestockAgeDays   Int
+  feedNotes          String[]
+  harvestedAt        DateTime
+  dressedAt          DateTime
+  // Tenths of a degree Celsius. 20 = 2.0 °C, 40 = 4.0 °C.
+  coldChainMinC      Int      @default(20)
+  coldChainMaxC      Int      @default(40)
+  // OQ-5 resolved: a per-batch recorded reading, not a live feed. Null renders as
+  // "reading pending" — the passport never invents a value.
+  currentTempC       Int?
+  tempRecordedAt     DateTime?
+  labCertNumber      String
+  antibioticResidue  AntibioticResidue @default(NONE_DETECTED)
+  certifiedAt        DateTime
+  sellableUntil      DateTime
+  createdAt          DateTime @default(now())
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+  farm    Farm    @relation(fields: [farmId], references: [id], onDelete: Restrict)
+
+  @@index([productId, sellableUntil])
+  @@index([farmId])
+}
+
+// ---------------------------------------------------------------- catalogue
+
+model Product {
+  id               String       @id @default(cuid())
+  slug             String       @unique
+  nameEn           String
+  nameTa           String
+  species          Species
+  pricingBasis     PricingBasis
+  // Exactly one of these is set, enforced by a CHECK constraint in the migration.
+  pricePerKgPaise  Int?
+  pricePerUnitPaise Int?
+  unitLabel        String? // COUNT products only, e.g. "tray of 6"
+  minGrossG        Int?
+  maxGrossG        Int?
+  stepG            Int?
+  minUnits         Int?
+  maxUnits         Int?
+  shortDescription String
+  story            String
+  isActive         Boolean      @default(true)
+  sortOrder        Int          @default(0)
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+
+  cutOptions ProductCutOption[]
+  batches    Batch[]
+
+  // Referenced by ProductCutOption's composite FK so that COUNT products are
+  // structurally incapable of carrying cut options. See the model below.
+  @@unique([id, pricingBasis])
+  @@index([species, isActive])
+}
+
+model CutOption {
+  id                String   @id @default(cuid())
+  code              String   @unique
+  group             CutGroup
+  labelEn           String
+  // Nullable on purpose. CLAUDE.md §3.3 fixes the Tamil for the six CULINARY_STYLE
+  // options and forbids inventing new ones. The FAT_TRIM and BONE_RATIO groups have
+  // no Tamil in the spec, so they carry null and render English-only until the terms
+  // come from you (OQ-15) — a machine-guessed Tamil label is exactly the tell §6 warns
+  // about, and is worse than no label.
+  labelTa           String?
+  notes             String?
+  yieldFactorBps    Int // 7500 = 75 %
+  addOnPerKgPaise   Int      @default(0) // charged on the CHOSEN weight (OQ-8)
+  compatibleSpecies Species[]
+  isDefault         Boolean  @default(false)
+  sortOrder         Int      @default(0)
+
+  products ProductCutOption[]
+
+  @@index([group, sortOrder])
+}
+
+// The join is where "eggs cannot have cut options" is enforced structurally rather
+// than by UI convention (CLAUDE.md §3.2). productPricingBasis is carried here purely
+// so the composite FK to Product(id, pricingBasis) can be paired with a
+// CHECK (productPricingBasis <> 'COUNT') in the migration. A COUNT product therefore
+// cannot have a row in this table at all — the database refuses it.
+model ProductCutOption {
+  id                  String       @id @default(cuid())
+  productId           String
+  productPricingBasis PricingBasis
+  cutOptionId         String
+  // Incompatible options are shown DISABLED, never hidden (CLAUDE.md §3.3), so the
+  // row exists and carries the reason the UI puts on hover/focus.
+  isAvailable         Boolean      @default(true)
+  unavailableReason   String?
+  sortOrder           Int          @default(0)
+
+  product   Product   @relation(fields: [productId, productPricingBasis], references: [id, pricingBasis], onDelete: Cascade)
+  cutOption CutOption @relation(fields: [cutOptionId], references: [id], onDelete: Restrict)
+
+  @@unique([productId, cutOptionId])
+  @@index([cutOptionId])
+}
+
+// ---------------------------------------------------------------- fulfilment
+
+model DeliverySlot {
+  id            String   @id @default(cuid())
+  hubId         String
+  kind          SlotKind
+  // The IST calendar date this slot serves. All instants below are UTC.
+  serviceDate   DateTime @db.Date
+  startsAt      DateTime
+  endsAt        DateTime
+  cutoffAt      DateTime
+  opensAt       DateTime // Sunday Feast opens the preceding Wednesday
+  capacity      Int
+  reservedCount Int      @default(0)
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+
+  hub          Hub               @relation(fields: [hubId], references: [id], onDelete: Restrict)
+  reservations SlotReservation[]
+  orders       Order[]
+
+  @@unique([hubId, serviceDate, kind])
+  @@index([hubId, startsAt])
+  @@index([startsAt])
+}
+
+model SlotReservation {
+  id        String            @id @default(cuid())
+  slotId    String
+  token     String            @unique
+  pincode   String
+  status    ReservationStatus @default(HELD)
+  expiresAt DateTime
+  orderId   String?           @unique // one reservation converts to at most one order
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+
+  slot  DeliverySlot @relation(fields: [slotId], references: [id], onDelete: Cascade)
+  order Order?       @relation(fields: [orderId], references: [id], onDelete: SetNull)
+
+  @@index([slotId, status])
+  @@index([expiresAt, status])
+}
+
+// ---------------------------------------------------------------- orders
+
+model Order {
+  id          String      @id @default(cuid())
+  orderNumber String      @unique // AFB-7K3M-2291
+  status      OrderStatus @default(PENDING_PAYMENT)
+
+  customerName String
+  phone        String
+  addressLine1 String
+  addressLine2 String?
+  landmark     String?
+  pincode      String
+  areaName     String
+
+  hubId  String
+  slotId String
+
+  // Every figure integer paise. A CHECK constraint in the migration asserts
+  // total = subtotal + delivery + tax + weightAdjustment, so the invariant cannot
+  // drift no matter which code path writes the row.
+  subtotalPaise         Int
+  deliveryFeePaise      Int @default(0)
+  taxPaise              Int @default(0) // OQ-6: fresh meat treated as GST-exempt; stays 0
+  weightAdjustmentPaise Int @default(0) // signed; sign policy pending OQ-2
+  totalPaise            Int
+
+  paymentMethod   PaymentMethod
+  paymentRef      String?
+  paidAt          DateTime?
+  phoneVerifiedAt DateTime? // required for COD, enforced by CHECK in the migration
+
+  notes     String?
+  placedAt  DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  hub          Hub               @relation(fields: [hubId], references: [id], onDelete: Restrict)
+  slot         DeliverySlot      @relation(fields: [slotId], references: [id], onDelete: Restrict)
+  items        OrderItem[]
+  reservation  SlotReservation?
+  notifications NotificationEvent[]
+
+  // Requested in CLAUDE.md §4. It is trivially satisfied while an order holds one
+  // slot; the constraint that does real work is SlotReservation.orderId @unique.
+  @@unique([slotId, id])
+  @@index([phone])
+  @@index([status, placedAt])
+}
+
+// Fully denormalised snapshot. Rendering a historical order must never join to a
+// live Product or CutOption — prices change (CLAUDE.md §4).
+model OrderItem {
+  id      String @id @default(cuid())
+  orderId String
+
+  // Kept for analytics only. Never read to render this row.
+  productId String?
+
+  productSlug   String
+  productNameEn String
+  productNameTa String
+  species       Species
+  pricingBasis  PricingBasis
+
+  unitPricePaise Int // per kg for GROSS/NET, per unit for COUNT
+
+  chosenG       Int? // weight-based products
+  quantityUnits Int? // COUNT products
+
+  // Snapshot of the selected cuts: code, group, labelEn, labelTa, yieldFactorBps,
+  // addOnPerKgPaise, addOnPaise. Shape validated by a Zod schema on read, so this
+  // stays typed without an `any` escaping into the app.
+  cutSelections Json @default("[]")
+
+  composedYieldBps Int?
+  estimatedNetG    Int?
+  actualNetG       Int? // populated post-butchery; nothing writes it yet
+
+  basePaise  Int
+  addOnPaise Int @default(0)
+  linePaise  Int
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+}
+
+// CLAUDE.md §2: no real SMS/WhatsApp. Intents are written here and logged.
+model NotificationEvent {
+  id        String              @id @default(cuid())
+  type      NotificationType
+  channel   NotificationChannel @default(SMS)
+  orderId   String?
+  phone     String
+  pincode   String? // PINCODE_WAITLIST captures from the non-serviceable gate
+  payload   Json                @default("{}")
+  status    NotificationStatus  @default(PENDING)
+  createdAt DateTime            @default(now())
+  loggedAt  DateTime?
+
+  order Order? @relation(fields: [orderId], references: [id], onDelete: SetNull)
+
+  @@index([orderId])
+  @@index([type, status])
+}

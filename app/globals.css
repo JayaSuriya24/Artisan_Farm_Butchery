@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+/* CLAUDE.md §6 — the palette lives here as real CSS custom properties so the
+   semantic-colour rule (scripts/lint-tokens.mjs) can be enforced by grep. */
+@theme {
+  --color-slate-black: #14161a;
+  --color-steel: #2b3138;
+  --color-steel-line: #3d454e;
+  --color-kraft: #ede4d3;
+  --color-kraft-ink: #3a3128;
+  --color-ivory: #f7f4ee;
+  --color-burgundy: #7a2231;
+  --color-burgundy-hover: #8e2a3b;
+  --color-cold-blue: #4e90ae;
+  --color-stamp-gold: #b08d57;
+  --color-danger: #c0523f;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-slate-black);
+  color: var(--color-ivory);
+}
