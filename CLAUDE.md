@@ -194,6 +194,11 @@ farm-village names, actual feed descriptions, plausible ages. **Lorem is a failu
 ## 5. Architecture and conventions
 
 - Next.js 15 App Router, TypeScript `strict: true`. No `any`, no non-null assertions.
+- **Never add a `loading.tsx` beside a page that calls `notFound()`.** The Suspense
+  boundary flushes the shell before the page resolves, so the response is HTTP 200 and
+  the 404 is lost. Verified by bisection against production builds; raising `notFound()`
+  from `generateMetadata` does not help either. `/shop` keeps its skeleton because it
+  never calls `notFound()`. See `_ToReview/README.md`.
 - Server Components by default. `"use client"` only on interactive leaves: cut builder,
   cart drawer, pincode input, slot picker. **A page is never a client component.**
 - Server Actions in `app/_actions/`, one file per domain. Every action:
