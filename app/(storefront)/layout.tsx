@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PincodeGate } from "@/components/butchery/pincode-gate";
 
 /**
  * Storefront chrome. A Server Component, as every layout and page on this site is —
@@ -19,11 +20,15 @@ export default function StorefrontLayout({ children }: { children: React.ReactNo
           <Link href="/" className="display text-lg leading-none text-ivory">
             Artisan Farm Butchery
           </Link>
-          <nav aria-label="Main" className="flex items-center gap-5 text-sm text-ivory/72">
-            <Link href="/shop" className="transition-colors duration-150 hover:text-ivory">
-              Shop
-            </Link>
-          </nav>
+          <div className="flex items-center gap-4">
+            <nav aria-label="Main" className="flex items-center gap-5 text-sm text-ivory/72">
+              <Link href="/shop" className="transition-colors duration-150 hover:text-ivory">
+                Shop
+              </Link>
+            </nav>
+            {/* Shows where we deliver, never blocks the page behind it. */}
+            <PincodeGate compact />
+          </div>
         </div>
       </header>
 

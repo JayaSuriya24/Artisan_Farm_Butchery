@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BatchPassport } from "@/components/butchery/batch-passport";
 import { BuyPanel } from "@/components/butchery/buy-panel";
+import { PincodeGate } from "@/components/butchery/pincode-gate";
 import { Tag } from "@/components/ui/tag";
 import { Tamil } from "@/components/ui/tamil";
 import { systemClock } from "@/lib/clock";
@@ -91,7 +92,11 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         </div>
 
         {/* ---------------------------------------------------- right column */}
-        <aside>
+        <aside className="space-y-4">
+          {/* The gate sits with the buying controls because that is what it gates.
+              It never blocks the page above it. */}
+          <PincodeGate />
+
           <div className="rounded-[4px] border border-steel-line bg-steel/40 p-5 sm:p-6">
             <BuyPanel product={product} />
           </div>

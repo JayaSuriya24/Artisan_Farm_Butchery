@@ -253,7 +253,7 @@ Farm names are fictional operations placed in real villages; no real business is
 | 2 | Seed data | ✅ Done — 14 products, 3 farms, 21 pincodes, 99 slots, 4 orders; Studio serves | — |
 | 3 | Domain logic + tests | ✅ Done — 119 tests green, incl. 50-against-40 concurrency on real Postgres | — |
 | 4 | Design system + PDP vertical slice | ✅ Done — tokens, primitives, PDP end to end; no overflow at 360/390/430 | — |
-| 5 | Catalog, pincode guard, batch passport | Browsing flow complete | OQ-5 |
+| 5 | Catalog, pincode guard, batch passport | ✅ Done — filterable catalogue, gate with notify-me, passport shipped in phase 4 | — |
 | 6 | Cart drawer + slot picker | Selection flow complete | — |
 | 7 | Checkout + mock payment + confirmation | Purchase flow complete | OQ-6 |
 | 8 | Polish | Responsive, a11y, empty/error/loading states, README | — |
