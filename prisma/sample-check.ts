@@ -83,7 +83,7 @@ async function main() {
       batch: b.batchCode,
       product: b.product.slug,
       farm: `${b.farm.name}, ${b.farm.village}`,
-      ageDays: b.livestockAgeDays,
+      ageMonths: b.livestockAgeMonths,
       band: `${formatTenthsC(b.coldChainMinC)} - ${formatTenthsC(b.coldChainMaxC)}`,
       reading: b.currentTempC === null ? "pending" : formatTenthsC(b.currentTempC),
       lab: b.labCertNumber,

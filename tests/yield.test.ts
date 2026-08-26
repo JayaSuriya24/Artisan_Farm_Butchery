@@ -33,11 +33,13 @@ describe("composeYieldBps", () => {
     expect(composeYieldBps([byCode("CHUKKA"), byCode("LEAN"), byCode("BONELESS")])).toBe(3177);
   });
 
-  it("matches a single rounding for every one of the 54 real selections", () => {
+  it("matches a single rounding for every one of the 45 real selections", () => {
     const styles = CUT_OPTIONS.filter((c) => c.group === "CULINARY_STYLE");
     const trims = CUT_OPTIONS.filter((c) => c.group === "FAT_TRIM");
     const bones = CUT_OPTIONS.filter((c) => c.group === "BONE_RATIO");
-    expect(styles.length * trims.length * bones.length).toBe(54);
+    // Five culinary styles since OQ-9 moved offal out of the cut builder.
+    expect(styles.length).toBe(5);
+    expect(styles.length * trims.length * bones.length).toBe(45);
 
     for (const style of styles) {
       for (const trim of trims) {

@@ -33,7 +33,7 @@ type BatchPlan = {
   batchCode: string;
   productSlug: string;
   farmCode: string;
-  livestockAgeDays: number;
+  livestockAgeMonths: number;
   feedNotes: string[];
   harvestedAt: Date;
   dressedAt: Date;
@@ -48,21 +48,22 @@ type BatchPlan = {
 };
 
 /**
- * Age at slaughter, in days, per species. Stored in days rather than months because a
- * forty-day broiler must not appear on the passport as "1 month" (OQ-14).
+ * Age at slaughter, in whole months (OQ-14). A broiler goes at 38-42 days and so
+ * reads as 1 here; the product copy states the day count in prose, which is where
+ * the honest figure survives.
  */
-const AGE_DAYS: Record<ProductSeed["species"], number> = {
-  GOAT: 337, // about eleven months
-  LAMB: 298, // about ten months
-  COUNTRY_CHICKEN: 212, // about seven months
-  BROILER: 40,
+const AGE_MONTHS: Record<ProductSeed["species"], number> = {
+  GOAT: 11,
+  LAMB: 10,
+  COUNTRY_CHICKEN: 7,
+  BROILER: 1,
   EGG: 0, // replaced per product below — this is the laying hen's age
 };
 
-const LAYER_AGE_DAYS: Record<string, number> = {
-  "naattu-kozhi-mutta": 294,
-  "pannai-brown-mutta": 448,
-  "kaadai-mutta": 96,
+const LAYER_AGE_MONTHS: Record<string, number> = {
+  "naattu-kozhi-mutta": 10,
+  "pannai-brown-mutta": 15,
+  "kaadai-mutta": 3,
 };
 
 const FEED_NOTES: Record<string, string[]> = {
@@ -74,6 +75,23 @@ const FEED_NOTES: Record<string, string[]> = {
 /** Eggs are held at 8-15 °C, not at the 2-4 °C meat band. Stating one band for both would be a lie. */
 function coldChainBand(species: ProductSeed["species"]): { min: number; max: number; reading: number } {
   return species === "EGG" ? { min: 80, max: 150, reading: 112 } : { min: 20, max: 40, reading: 31 };
+}
+
+/**
+ * A stable three-character token derived from the product slug.
+ *
+ * Batch codes previously used the product's position in the catalogue, so inserting
+ * the offal products renumbered every code after them and orphaned the old batches.
+ * Deriving the token from the slug means a batch code depends only on which product
+ * it belongs to, which is what a batch code should mean.
+ */
+function slugToken(slug: string): string {
+  let hash = 2166136261;
+  for (let i = 0; i < slug.length; i += 1) {
+    hash ^= slug.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return Math.abs(hash).toString(36).toUpperCase().slice(0, 3).padStart(3, "0");
 }
 
 function buildBatchPlans(today: IstDate): BatchPlan[] {
@@ -89,10 +107,10 @@ function buildBatchPlans(today: IstDate): BatchPlan[] {
     const harvestedAt = utcFromIst(today, 4, 40);
     const dressedAt = utcFromIst(today, 5, 35);
     plans.push({
-      batchCode: `${farmPrefix}-${istDateKey(today).slice(5).replace("-", "")}-${String.fromCharCode(65 + index)}`,
+      batchCode: `${farmPrefix}-${istDateKey(today).slice(5).replace("-", "")}-${slugToken(product.slug)}`,
       productSlug: product.slug,
       farmCode: product.farmCode,
-      livestockAgeDays: isEgg ? (LAYER_AGE_DAYS[product.slug] ?? 300) : AGE_DAYS[product.species],
+      livestockAgeMonths: isEgg ? (LAYER_AGE_MONTHS[product.slug] ?? 10) : AGE_MONTHS[product.species],
       feedNotes: FEED_NOTES[product.farmCode] ?? [],
       harvestedAt,
       dressedAt,
@@ -112,10 +130,10 @@ function buildBatchPlans(today: IstDate): BatchPlan[] {
     if (index < 3) {
       const past = addIstDays(today, -4);
       plans.push({
-        batchCode: `${farmPrefix}-${istDateKey(past).slice(5).replace("-", "")}-X${index}`,
+        batchCode: `${farmPrefix}-${istDateKey(past).slice(5).replace("-", "")}-X${slugToken(product.slug)}`,
         productSlug: product.slug,
         farmCode: product.farmCode,
-        livestockAgeDays: isEgg ? (LAYER_AGE_DAYS[product.slug] ?? 300) : AGE_DAYS[product.species],
+        livestockAgeMonths: isEgg ? (LAYER_AGE_MONTHS[product.slug] ?? 10) : AGE_MONTHS[product.species],
         feedNotes: FEED_NOTES[product.farmCode] ?? [],
         harvestedAt: utcFromIst(past, 4, 40),
         dressedAt: utcFromIst(past, 5, 35),
@@ -223,7 +241,7 @@ function printPreview(today: IstDate, slotPlans: SlotPlan[], batchPlans: BatchPl
       `slots ${istDateKey(addIstDays(today, -DAYS_BACK))} .. ${istDateKey(addIstDays(today, DAYS_FORWARD))}`,
   );
 
-  console.log(heading("Products (14 of 14) — 4 goat, 2 lamb, 3 country chicken, 2 broiler, 3 egg"));
+  console.log(heading("Products (16) — 4 goat, 2 lamb, 3 country chicken, 2 broiler, 3 egg, 2 offal"));
   console.table(
     PRODUCTS.map((p) => ({
       slug: p.slug,
@@ -250,7 +268,7 @@ function printPreview(today: IstDate, slotPlans: SlotPlan[], batchPlans: BatchPl
       batch: b.batchCode,
       product: b.productSlug,
       farm: b.farmCode,
-      ageDays: b.livestockAgeDays,
+      ageMonths: b.livestockAgeMonths,
       band: `${formatTenthsC(b.coldChainMinC)} - ${formatTenthsC(b.coldChainMaxC)}`,
       reading: formatTenthsC(b.currentTempC),
       lab: b.labCertNumber,

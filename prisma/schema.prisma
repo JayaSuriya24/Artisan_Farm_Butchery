@@ -146,10 +146,10 @@ model Batch {
   batchCode          String   @unique
   productId          String
   farmId             String
-  // Stored in DAYS, displayed in whatever unit is honest for the species.
-  // A 40-day broiler rounds to "1 month", which the batch passport must not claim.
-  // See OQ-14.
-  livestockAgeDays   Int
+  // OQ-14 decided: months, as §4 specifies. A broiler therefore reads "1 month" on
+  // the passport; the product copy states 38-42 days in prose so the honest figure
+  // still appears on the page.
+  livestockAgeMonths Int
   feedNotes          String[]
   harvestedAt        DateTime
   dressedAt          DateTime

@@ -81,6 +81,13 @@ and `actualNetG` on `OrderItem`. Beyond +/-5%, the order gets a `weightAdjustmen
 line shown on the confirmation page. Build the field and display now; nothing populates
 `actualNetG` yet.
 
+**Resolved (OQ-2): adjustments run in BOTH directions.** A short weight refunds and a
+heavy cut charges the difference, so `weightAdjustmentPaise` stays signed and
+unconstrained. This creates obligations the UI must meet, not just a schema shape:
+checkout needs explicit consent copy stating that the final charge may differ by more
+than 5 % either way, the payment provider interface needs a re-authorisation path, and
+COD needs a stated doorstep rule. Do not ship the purchase flow without all three.
+
 ### 3.3 Cut options — three groups, exactly one selection each for weight-based products
 
 **`CULINARY_STYLE`**
@@ -92,20 +99,29 @@ line shown on the confirmation page. Build the field and display now; nothing po
 | `KUZHAMBU` | Kari kuzhambu cut | கறி குழம்பு வெட்டு | Balanced bone-in with marrow | 8200 |
 | `NENJU_ELUMBU` | Nenju elumbu | நெஞ்சு எலும்பு | Rib/breast bones for soup | 6800 |
 | `KEEMA` | Keema / kola grade mince | கீமா | Twice-minced, for kola urundai | 6000 |
-| `EERAL_BOTI` | Eeral & boti | ஈரல், பொடி | Liver and offal, sold separately | 10000 |
+
+**Resolved (OQ-9):** `EERAL_BOTI` is **not** a cut style. A 100 % yield with no price of
+its own meant selecting it billed carcass rate for a kilo of offal. Liver and offal are
+their own products — `salem-black-eeral-boti` and `naattukozhi-eeral` — carrying the
+spec's Tamil `ஈரல், பொடி` verbatim (OQ-10 confirmed as written). Five culinary styles.
 
 **`FAT_TRIM`:** `LEAN` 9400 · `BALANCED` 10000 (default) · `RICH` 10000 (keeps fat cap)
 
 **`BONE_RATIO`:** `STANDARD` 10000 (default) · `EXTRA_MARROW` 10000 yield, +Rs 40/kg ·
 `BONELESS` 6500 bps, +Rs 120/kg
 
-Compatibility: `EERAL_BOTI` and `NENJU_ELUMBU` are mutton and country-chicken only;
-broiler has no `EXTRA_MARROW`. Model explicitly via `CutOption.compatibleSpecies`,
+Compatibility: `NENJU_ELUMBU` is mutton and country-chicken only; broiler has no
+`EXTRA_MARROW`. Model explicitly via `CutOption.compatibleSpecies`,
 validate in Zod, and **disable rather than hide** incompatible choices in the UI with a
 short reason on hover/focus.
 
 **Tamil terms are fixed.** Use the labels above verbatim. Do not invent, transliterate
 differently, or machine-translate new ones. If a term is needed that isn't here, ask.
+
+**Pending (OQ-15):** `FAT_TRIM` and `BONE_RATIO` have no Tamil in the spec and the six
+terms are coming from the user. `CutOption.labelTa` is nullable and those rows hold null
+until they arrive — the cut builder renders English for those two groups meanwhile. Do
+not fill them in.
 
 ### 3.4 Delivery slots and cutoffs
 - Timezone is `Asia/Kolkata`, always. Store all timestamps in UTC. All business-day logic
@@ -153,7 +169,9 @@ Models: `Hub`, `PincodeArea`, `Farm`, `Product`, `CutOption`, `ProductCutOption`
   `minGrossG`/`maxGrossG`/`stepG`, `story` (long-form provenance), `isActive`.
 - `Batch`: `batchCode` unique, `farmId`, `livestockAgeMonths`, `feedNotes[]`, `harvestedAt`,
   `dressedAt`, `coldChainMinC`/`coldChainMaxC`, `labCertNumber`, `antibioticResidue`
-  (`NONE_DETECTED`), `certifiedAt`, `sellableUntil`. Product page shows the current batch;
+  (`NONE_DETECTED`), `certifiedAt`, `sellableUntil`. Age is stored in **months** per
+  OQ-14, so a 38-42 day broiler reads "1 month"; the product copy states the day count
+  in prose. Product page shows the current batch;
   expired batches remain queryable for past orders.
   **Resolved (OQ-5):** the cold-chain reading is a **per-batch recorded value** — `currentTempC`
   (Int, tenths of a degree: 31 = 3.1 C) + `tempRecordedAt`. No live feed. If null, the strip
@@ -168,7 +186,8 @@ Models: `Hub`, `PincodeArea`, `Farm`, `Product`, `CutOption`, `ProductCutOption`
   `Batch.batchCode`.
 - Order numbers human-readable and non-sequential-looking: `AFB-7K3M-2291`.
 
-Seed: 12-16 products across all five species, 3 farms, 3 hubs, ~20 pincodes, 14 days of
+Seed: 16 products across all five species (four goat, two lamb, three country chicken,
+two broiler, three egg, two offal), 3 farms, 3 hubs, ~20 pincodes, 14 days of
 slots, 4 example orders in different statuses. Copy must be specific — real Tamil Nadu
 farm-village names, actual feed descriptions, plausible ages. **Lorem is a failure.**
 

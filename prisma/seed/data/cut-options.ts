@@ -1,13 +1,15 @@
 /**
- * CLAUDE.md §3.3, verbatim. This is the single definition of the reference set;
+ * CLAUDE.md §3.3. This is the single definition of the reference set;
  * prisma/sample-check.ts imports it rather than keeping a second copy.
  *
- * Two things are deliberately not invented here:
- *   - EERAL_BOTI keeps the Tamil the spec gives, "ஈரல், பொடி", pending OQ-10. My
- *     reading is that it should be "ஈரல், பொட்டி" — podi is powder — but the spec
- *     fixes these terms and forbids transliterating, so it stands until you say.
- *   - FAT_TRIM and BONE_RATIO carry labelTa: null. The spec gives Tamil for the
- *     culinary styles only, and a guessed label is worse than none (OQ-15).
+ * Five culinary styles, not six. OQ-9 resolved: EERAL_BOTI is no longer a cut style.
+ * A 100 % yield with no price of its own meant selecting it billed carcass rate for
+ * a kilo of offal, so liver and offal are now their own products — which is how a
+ * butcher sells them. See prisma/seed/data/products.ts.
+ *
+ * FAT_TRIM and BONE_RATIO carry labelTa: null. The spec gives Tamil for the culinary
+ * styles only, and a guessed label is worse than none. The six terms are pending
+ * (OQ-15); when they arrive this is the only file that changes.
  */
 
 export type CutGroupCode = "CULINARY_STYLE" | "FAT_TRIM" | "BONE_RATIO";
@@ -26,8 +28,8 @@ export type CutOptionSeed = {
   sortOrder: number;
 };
 
-// EERAL_BOTI and NENJU_ELUMBU are mutton and country-chicken only; broiler has no
-// EXTRA_MARROW (CLAUDE.md §3.3).
+// NENJU_ELUMBU is mutton and country-chicken only; broiler has no EXTRA_MARROW
+// (CLAUDE.md §3.3).
 const MUTTON_AND_NAATU: SpeciesCode[] = ["GOAT", "LAMB", "COUNTRY_CHICKEN"];
 const ALL_MEAT: SpeciesCode[] = ["GOAT", "LAMB", "COUNTRY_CHICKEN", "BROILER"];
 
@@ -92,19 +94,6 @@ export const CUT_OPTIONS: readonly CutOptionSeed[] = [
     isDefault: false,
     sortOrder: 5,
   },
-  {
-    code: "EERAL_BOTI",
-    group: "CULINARY_STYLE",
-    labelEn: "Eeral & boti",
-    labelTa: "ஈரல், பொடி",
-    notes: "Liver and offal, sold separately",
-    yieldFactorBps: 10000,
-    addOnPerKgPaise: 0,
-    compatibleSpecies: MUTTON_AND_NAATU,
-    isDefault: false,
-    sortOrder: 6,
-  },
-
   {
     code: "LEAN",
     group: "FAT_TRIM",

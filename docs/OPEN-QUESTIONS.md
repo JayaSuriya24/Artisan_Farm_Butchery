@@ -231,3 +231,53 @@ At exactly 21:00:00.000 IST a standard slot is closed, not open. The spec says "
 a customer tapping at the stroke of the cutoff gets an honest refusal rather than a race
 against the server's clock, and the butchery's cut-off list is fixed the moment the
 clock strikes rather than a second later.
+
+---
+
+# Decision round — 2026-08-25
+
+Asked one by one, answered by the user. Applied in the corrections pass before phase 4.
+
+| # | Question | Answer | Effect |
+| --- | --- | --- | --- |
+| OQ-1 | Pricing basis per species | Confirmed as specified | none |
+| OQ-2 | Weight variance direction | **Both directions** | `weightAdjustmentPaise` stays signed. Creates three UI obligations — see below |
+| OQ-4 | Yield factors | Placeholders, flag in README | README section in phase 8 |
+| OQ-9 | Offal modelling | **Its own product per species** | `EERAL_BOTI` removed from `CULINARY_STYLE`; two offal products added; 5 styles not 6 |
+| OQ-10 | ஈரல், பொடி | **Keep as written** | Used verbatim on the new offal product |
+| OQ-11 | Sunday windows | **Feast only** | Confirms the build; no change |
+| OQ-14 | Livestock age unit | **Restore `livestockAgeMonths`** | Migration written by hand to convert rather than drop data |
+| OQ-15 | Tamil for trim and bone | **User will supply six terms** | `labelTa` stays null; builder renders English for those groups until they land |
+| OQ-16 | Delivery fee | Confirmed ₹49 / ₹1,500 / no minimum | none |
+| OQ-17 | Egg cold-chain band | **Parked** | Per-product band stays; nothing changed |
+| OQ-18 | Prices | Placeholders, flag in README | README section in phase 8 |
+| OQ-19 | Cutoff boundary | **Closed at 21:00:00.000** | Confirms the build; no change |
+| — | Stray phase 1 product | **Delete** | Removed with its 12 menu rows and 1 batch |
+| — | Next 16 / TS 7 | **Stay on Next 15** | none |
+
+## Still open
+
+### OQ-15 — six Tamil terms, WAITING ON YOU · blocks the cut builder's Tamil
+`LEAN`, `BALANCED`, `RICH`, `STANDARD`, `EXTRA_MARROW`, `BONELESS`. Until they arrive
+`CutOption.labelTa` is null for those rows and the builder renders English for the trim
+and bone groups. Dropping them in later is a one-file seed edit — no migration, no
+component change.
+
+### OQ-2 consequences — three things the purchase flow now owes
+Charging an overage after the fact is a consent problem, not only an accounting one.
+Phase 7 must deliver all three or the flow should not ship:
+1. **Checkout consent copy** stating plainly that the final charge may differ from the
+   quote by more than 5 % in either direction, and by how much at most.
+2. **A re-authorisation path** on `lib/payments/provider.ts`, since the original
+   authorisation covers the quoted amount only.
+3. **A COD rule** — the rider cannot renegotiate at the door, so either the adjustment
+   is settled before dispatch or COD orders are refund-only in practice.
+
+### OQ-17 — parked
+Egg batches keep their 8.0–15.0 °C band and meat keeps 2.0–4.0 °C. Raise it again before
+launch if one band across the catalogue is wanted.
+
+### OQ-3 — pincode hub assignment, still unverified
+### Lamb offal — deliberately absent
+Offal products cover goat and country chicken. Mecheri flocks are smaller and the volume
+looked thin for a third line. Say if lamb offal should exist.
