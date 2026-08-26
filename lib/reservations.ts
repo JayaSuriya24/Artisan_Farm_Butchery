@@ -13,9 +13,9 @@
 import { randomUUID } from "node:crypto";
 import type { Clock } from "./clock";
 import type { PrismaClient } from "./generated/prisma/client";
-import { slotAvailability, type SlotLike } from "./slots";
+import { RESERVATION_TTL_MS, slotAvailability, type SlotLike } from "./slots";
 
-export const RESERVATION_TTL_MS = 10 * 60_000; // 10 minutes
+export { RESERVATION_TTL_MS };
 
 export type ReserveFailure = "NOT_FOUND" | "INACTIVE" | "NOT_YET_OPEN" | "PAST_CUTOFF" | "FULL";
 

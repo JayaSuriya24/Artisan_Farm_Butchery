@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { CartButton } from "@/components/butchery/cart-button";
+import { CartDrawer } from "@/components/butchery/cart-drawer";
 import { PincodeGate } from "@/components/butchery/pincode-gate";
 
 /**
@@ -28,11 +30,14 @@ export default function StorefrontLayout({ children }: { children: React.ReactNo
             </nav>
             {/* Shows where we deliver, never blocks the page behind it. */}
             <PincodeGate compact />
+            <CartButton />
           </div>
         </div>
       </header>
 
       <main id="main">{children}</main>
+
+      <CartDrawer />
 
       <footer className="mt-24 border-t border-steel-line">
         <div className="mx-auto max-w-6xl px-4 py-10 text-sm text-ivory/46 sm:px-6">

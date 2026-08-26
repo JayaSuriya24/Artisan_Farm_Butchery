@@ -254,7 +254,7 @@ Farm names are fictional operations placed in real villages; no real business is
 | 3 | Domain logic + tests | ✅ Done — 119 tests green, incl. 50-against-40 concurrency on real Postgres | — |
 | 4 | Design system + PDP vertical slice | ✅ Done — tokens, primitives, PDP end to end; no overflow at 360/390/430 | — |
 | 5 | Catalog, pincode guard, batch passport | ✅ Done — filterable catalogue, gate with notify-me, passport shipped in phase 4 | — |
-| 6 | Cart drawer + slot picker | Selection flow complete | — |
+| 6 | Cart drawer + slot picker | ✅ Done — server-quoted drawer, real 10-minute holds, all four slot states | — |
 | 7 | Checkout + mock payment + confirmation | Purchase flow complete | OQ-6 |
 | 8 | Polish | Responsive, a11y, empty/error/loading states, README | — |
 

@@ -12,7 +12,9 @@ import { formatPaise, formatPaisePerKg } from "@/lib/money";
 import { quoteLine } from "@/lib/pricing";
 import type { ProductDetail } from "@/lib/queries/product";
 import { CUT_GROUPS, type CutGroupCode } from "@/lib/schemas/cut-selection";
+import { useCartStore } from "@/stores/cart";
 import { useCutBuilderStore } from "@/stores/cut-builder";
+import { useLocationStore } from "@/stores/location";
 
 /**
  * The buying panel: the only client component on the product page.
@@ -29,6 +31,9 @@ export function BuyPanel({ product }: { product: ProductDetail }) {
   const isCount = product.pricingBasis === "COUNT";
   const stored = useCutBuilderStore();
   const { setChosenG, setQuantityUnits, selectCut } = stored;
+  const addToCart = useCartStore((state) => state.add);
+  const location = useLocationStore((state) => state.result);
+  const locationHydrated = useLocationStore((state) => state.hydrated);
   const touched = stored.productSlug === product.slug;
 
   // The opening position is derived from the product, not seeded into the store by an
@@ -103,6 +108,16 @@ export function BuyPanel({ product }: { product: ProductDetail }) {
 
   // "uncleaned" for poultry, "dressed" for mutton. One formula, honest label (OQ-7).
   const billedLabel = product.pricingBasis === "GROSS" ? "uncleaned" : "dressed";
+
+  const serviceable = location?.status === "SERVICEABLE";
+  const canAdd = ready && line !== null && serviceable;
+  const gateMessage = !locationHydrated
+    ? "Checking where you are."
+    : location === null
+      ? "Enter your pincode above to add this to the cart."
+      : serviceable
+        ? "Prices are confirmed by the butchery before payment."
+        : "We do not deliver to your pincode yet. Everything here is still yours to read.";
 
   return (
     <div className="space-y-6">
@@ -197,13 +212,33 @@ export function BuyPanel({ product }: { product: ProductDetail }) {
           </Tabular>
         </div>
 
-        {/* The cart drawer and its Server Action land in phase 6. */}
-        <Button size="lg" className="mt-4 w-full" disabled>
+        {/* The pincode gate blocks THIS, not browsing (§3.5). Everything above is
+            readable from anywhere in the country. */}
+        <Button
+          size="lg"
+          className="mt-4 w-full"
+          disabled={!canAdd}
+          onClick={() => {
+            if (!canAdd) return;
+            addToCart(
+              isCount
+                ? { kind: "COUNT", productSlug: product.slug, quantityUnits }
+                : {
+                    kind: "WEIGHT",
+                    productSlug: product.slug,
+                    chosenG,
+                    cutCodes: {
+                      CULINARY_STYLE: styleCode ?? "",
+                      FAT_TRIM: trimCode ?? "",
+                      BONE_RATIO: boneCode ?? "",
+                    },
+                  },
+            );
+          }}
+        >
           Add to cart
         </Button>
-        <p className="mt-2 text-center text-xs text-ivory/46">
-          Delivery is checked by pincode before you can add to the cart.
-        </p>
+        <p className="mt-2 text-center text-xs text-ivory/46">{gateMessage}</p>
       </div>
 
       <p className="sr-only">

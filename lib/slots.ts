@@ -31,6 +31,16 @@ export type SlotKind = "STANDARD_EARLY" | "STANDARD_LATE" | "SUNDAY_FEAST";
  */
 export const SUNDAY_REPLACES_STANDARD = true;
 
+/**
+ * How long a held slot stays held (CLAUDE.md §3.4).
+ *
+ * Lives here rather than in lib/reservations.ts so the slot picker can read it
+ * without importing that module — reservations.ts uses node:crypto, and pulling it
+ * into a client bundle fails the build. The rule is a slot rule; the transaction that
+ * enforces it is a database concern.
+ */
+export const RESERVATION_TTL_MS = 10 * 60_000;
+
 type WindowRule = {
   startHour: number;
   startMinute: number;
