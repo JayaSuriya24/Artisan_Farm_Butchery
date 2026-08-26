@@ -8,7 +8,7 @@ const VARIANTS: Record<Variant, string> = {
   primary:
     "bg-burgundy text-ivory hover:bg-burgundy-hover disabled:bg-steel disabled:text-ivory/40",
   secondary:
-    "bg-transparent text-ivory border border-steel-line hover:border-ivory/50 hover:bg-steel disabled:text-ivory/30 disabled:hover:border-steel-line disabled:hover:bg-transparent",
+    "bg-transparent text-ivory border border-control-line hover:border-ivory/70 hover:bg-steel disabled:text-ivory/30 disabled:hover:border-control-line disabled:hover:bg-transparent",
   quiet:
     "bg-transparent text-ivory/72 hover:text-ivory underline underline-offset-4 decoration-steel-line hover:decoration-ivory/50",
 };

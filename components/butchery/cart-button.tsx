@@ -11,7 +11,7 @@ export function CartButton() {
     <button
       type="button"
       onClick={() => setOpen(true)}
-      className="flex items-center gap-2 rounded-[2px] border border-steel-line px-3 py-1.5 text-sm text-ivory/72 transition-colors duration-150 hover:border-ivory/50 hover:text-ivory"
+      className="flex items-center gap-2 rounded-[2px] border border-control-line px-3 py-1.5 text-sm text-ivory/72 transition-colors duration-150 hover:border-ivory/70 hover:text-ivory"
     >
       Cart
       {count > 0 && (

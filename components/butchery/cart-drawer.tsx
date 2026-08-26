@@ -134,7 +134,7 @@ export function CartDrawer() {
                         <button
                           type="button"
                           onClick={() => remove(line.lineId)}
-                          className="shrink-0 text-xs text-ivory/46 underline underline-offset-4 transition-colors duration-150 hover:text-ivory"
+                          className="shrink-0 text-xs text-ivory/58 underline underline-offset-4 transition-colors duration-150 hover:text-ivory"
                         >
                           Remove
                         </button>
@@ -146,7 +146,7 @@ export function CartDrawer() {
                           {item.cuts.map((cut) => (
                             <li key={cut.code} className="text-xs text-ivory/72">
                               {cut.labelEn}
-                              <Tamil className="ml-1.5 text-ivory/46">{cut.labelTa}</Tamil>
+                              <Tamil className="ml-1.5 text-ivory/58">{cut.labelTa}</Tamil>
                             </li>
                           ))}
                         </ul>
@@ -176,14 +176,14 @@ export function CartDrawer() {
 
                       {item !== undefined && (
                         <dl className="mt-2 space-y-1 border-t border-steel-line pt-2 text-sm">
-                          <div className="flex justify-between gap-3 text-ivory/46">
+                          <div className="flex justify-between gap-3 text-ivory/58">
                             <dt>Cut</dt>
                             <dd>
                               <Tabular>{formatPaise(item.line.basePaise)}</Tabular>
                             </dd>
                           </div>
                           {item.line.addOnBreakdown.map((addOn) => (
-                            <div key={addOn.code} className="flex justify-between gap-3 text-ivory/46">
+                            <div key={addOn.code} className="flex justify-between gap-3 text-ivory/58">
                               <dt>{item.cuts.find((c) => c.code === addOn.code)?.labelEn ?? addOn.code}</dt>
                               <dd>
                                 <Tabular>+{formatPaise(addOn.paise)}</Tabular>
@@ -249,7 +249,7 @@ export function CartDrawer() {
             <Button size="lg" className="mt-4 w-full" disabled={quote === null || pending || reservation === null}>
               {reservation === null ? "Choose a delivery window" : "Continue to checkout"}
             </Button>
-            <p className="mt-2 text-center text-xs text-ivory/46">
+            <p className="mt-2 text-center text-xs text-ivory/58">
               Prices are recalculated by the butchery, not by your browser.
             </p>
           </footer>

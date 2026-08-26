@@ -15,7 +15,7 @@ export default function CheckoutLayout({ children }: { children: React.ReactNode
           <Link href="/" className="display text-lg leading-none text-ivory">
             Artisan Farm Butchery
           </Link>
-          <span className="text-xs uppercase tracking-[0.08em] text-ivory/46">Checkout</span>
+          <span className="text-xs uppercase tracking-[0.08em] text-ivory/58">Checkout</span>
         </div>
       </header>
       <main id="main" className="mx-auto max-w-3xl px-4 py-10 sm:px-6">

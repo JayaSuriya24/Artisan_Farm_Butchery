@@ -10,7 +10,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint . && node scripts/lint-tokens.mjs",
+    "lint": "eslint . && node scripts/lint-tokens.mjs && node scripts/check-contrast.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -23,7 +23,8 @@
     "lint:tokens": "node scripts/lint-tokens.mjs",
     "db:verify": "tsx prisma/sample-check.ts",
     "test:db": "vitest run tests/db",
-    "test:unit": "vitest run --exclude 'tests/db/**'"
+    "test:unit": "vitest run --exclude 'tests/db/**'",
+    "lint:contrast": "node scripts/check-contrast.mjs"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.0",

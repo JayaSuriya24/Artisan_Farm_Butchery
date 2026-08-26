@@ -58,8 +58,8 @@ function FilterChip({ href, active, children }: { href: Route; active: boolean; 
       aria-pressed={active}
       className={`inline-flex items-center gap-1.5 rounded-[2px] border px-3 py-1.5 text-sm transition-colors duration-150 ${
         active
-          ? "border-burgundy bg-burgundy-quiet text-ivory"
-          : "border-steel-line text-ivory/72 hover:border-ivory/40 hover:text-ivory"
+          ? "border-burgundy-line bg-burgundy-quiet text-ivory"
+          : "border-control-line text-ivory/72 hover:border-ivory/70 hover:text-ivory"
       }`}
     >
       {children}
@@ -91,7 +91,7 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
           </p>
 
           <section className="mt-8" aria-labelledby="filter-species">
-            <h2 id="filter-species" className="text-xs font-medium uppercase tracking-[0.08em] text-ivory/46">
+            <h2 id="filter-species" className="text-xs font-medium uppercase tracking-[0.08em] text-ivory/58">
               Animal
             </h2>
             <div className="mt-2 flex flex-wrap gap-2">
@@ -108,10 +108,10 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
           </section>
 
           <section className="mt-6" aria-labelledby="filter-style">
-            <h2 id="filter-style" className="text-xs font-medium uppercase tracking-[0.08em] text-ivory/46">
+            <h2 id="filter-style" className="text-xs font-medium uppercase tracking-[0.08em] text-ivory/58">
               Culinary cut
             </h2>
-            <p className="mt-1 text-sm text-ivory/46">
+            <p className="mt-1 text-sm text-ivory/58">
               Shows what can be cut this way. Eggs never appear here.
             </p>
             <div className="mt-2 flex flex-wrap gap-2">
@@ -125,7 +125,7 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
           </section>
 
           <div className="mt-6 flex items-baseline gap-4 border-t border-steel-line pt-6">
-            <p className="text-sm text-ivory/46" aria-live="polite">
+            <p className="text-sm text-ivory/58" aria-live="polite">
               {products.length} {products.length === 1 ? "product" : "products"}
             </p>
             {filtered && (
@@ -161,7 +161,7 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
         </div>
 
         <aside className="lg:sticky lg:top-8 lg:h-fit">
-          <h2 className="text-xs font-medium uppercase tracking-[0.08em] text-ivory/46">Delivery</h2>
+          <h2 className="text-xs font-medium uppercase tracking-[0.08em] text-ivory/58">Delivery</h2>
           <div className="mt-3">
             <PincodeGate />
           </div>

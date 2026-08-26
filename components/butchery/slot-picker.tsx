@@ -79,7 +79,7 @@ export function SlotPicker({ pincode }: { pincode: string }) {
   return (
     <div>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <p className="text-sm text-ivory/46">From {board.hubName}</p>
+        <p className="text-sm text-ivory/58">From {board.hubName}</p>
         {board.nextCutoffMs !== null && (
           <CutoffCountdown startMs={board.nextCutoffMs} label={board.nextCutoffLabel} />
         )}
@@ -97,7 +97,7 @@ export function SlotPicker({ pincode }: { pincode: string }) {
         <ul className="mt-4 space-y-5">
           {board.days.map((day) => (
             <li key={day.dateKey}>
-              <h3 className="text-xs font-medium uppercase tracking-[0.08em] text-ivory/46">{day.dateLabel}</h3>
+              <h3 className="text-xs font-medium uppercase tracking-[0.08em] text-ivory/58">{day.dateLabel}</h3>
               <div className="mt-2 grid gap-2">
                 {day.slots.map((slot) => {
                   const held = reservation?.slotId === slot.id;
@@ -113,15 +113,15 @@ export function SlotPicker({ pincode }: { pincode: string }) {
                         !slot.bookable
                           ? "cursor-not-allowed border-steel-line/50 opacity-45"
                           : held
-                            ? "border-burgundy bg-burgundy-quiet"
-                            : "border-steel-line bg-steel hover:border-ivory/40"
+                            ? "border-burgundy-line bg-burgundy-quiet"
+                            : "border-control-line bg-steel hover:border-ivory/70"
                       }`}
                     >
                       <span className="flex items-baseline justify-between gap-3">
                         <Tabular className="text-sm font-medium text-ivory">{slot.window}</Tabular>
-                        <span className="shrink-0 text-xs text-ivory/46">{slot.kindLabel}</span>
+                        <span className="shrink-0 text-xs text-ivory/58">{slot.kindLabel}</span>
                       </span>
-                      <span className="mt-1 block text-xs text-ivory/46">
+                      <span className="mt-1 block text-xs text-ivory/58">
                         {slot.bookable ? (
                           <>
                             <Tabular>{slot.remaining}</Tabular> of <Tabular>{slot.capacity}</Tabular> left
@@ -140,7 +140,7 @@ export function SlotPicker({ pincode }: { pincode: string }) {
       )}
 
       {reservation !== null && (
-        <p className="mt-4 border-t border-steel-line pt-3 text-xs text-ivory/46">
+        <p className="mt-4 border-t border-steel-line pt-3 text-xs text-ivory/58">
           Held for you for {Math.round(RESERVATION_TTL_MS / 60_000)} minutes. Choosing another window releases this one.
         </p>
       )}

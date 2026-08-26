@@ -84,7 +84,7 @@ export function YieldReadout({
         </p>
       </div>
 
-      <p className="mt-3 border-t border-steel-line pt-3 text-xs text-ivory/46">
+      <p className="mt-3 border-t border-steel-line pt-3 text-xs text-ivory/58">
         <Tabular>{formatBps(composedYieldBps)}</Tabular> of the weight you buy reaches your kitchen. The rest is bone,
         fat and trim removed to your specification.
       </p>

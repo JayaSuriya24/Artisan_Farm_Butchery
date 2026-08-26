@@ -65,8 +65,8 @@ function OptionCard({
         disabled
           ? "cursor-not-allowed border-steel-line/50 bg-transparent opacity-45"
           : selected
-            ? "border-burgundy bg-burgundy-quiet"
-            : "border-steel-line bg-steel hover:border-ivory/40"
+            ? "border-burgundy-line bg-burgundy-quiet"
+            : "border-control-line bg-steel hover:border-ivory/70"
       }`}
     >
       <span className="flex items-baseline justify-between gap-2">
@@ -78,9 +78,9 @@ function OptionCard({
 
       <Tamil className="mt-0.5 block text-ivory/72">{option.labelTa}</Tamil>
 
-      {option.notes !== null && <span className="mt-1 block text-xs leading-snug text-ivory/46">{option.notes}</span>}
+      {option.notes !== null && <span className="mt-1 block text-xs leading-snug text-ivory/58">{option.notes}</span>}
 
-      <span className="mt-2 flex items-center gap-2 text-[11px] uppercase tracking-[0.08em] text-ivory/46">
+      <span className="mt-2 flex items-center gap-2 text-[11px] uppercase tracking-[0.08em] text-ivory/58">
         <Tabular>{formatBps(option.yieldFactorBps)} yield</Tabular>
       </span>
 
@@ -136,9 +136,9 @@ export function CutGroupPicker({
   return (
     <fieldset className="border-0 p-0">
       <legend id={labelId} className="mb-1 flex w-full items-baseline justify-between gap-3 p-0">
-        <span className="text-xs font-medium uppercase tracking-[0.08em] text-ivory/46">{GROUP_TITLES[group]}</span>
+        <span className="text-xs font-medium uppercase tracking-[0.08em] text-ivory/58">{GROUP_TITLES[group]}</span>
       </legend>
-      <p className="mb-2 text-xs text-ivory/46">{GROUP_HINTS[group]}</p>
+      <p className="mb-2 text-xs text-ivory/58">{GROUP_HINTS[group]}</p>
 
       <div role="radiogroup" aria-labelledby={labelId} className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {options.map((option) => (

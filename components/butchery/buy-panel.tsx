@@ -122,7 +122,7 @@ export function BuyPanel({ product }: { product: ProductDetail }) {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-xs font-medium uppercase tracking-[0.08em] text-ivory/46">
+        <p className="text-xs font-medium uppercase tracking-[0.08em] text-ivory/58">
           {isCount ? "Price per unit" : "Price"}
         </p>
         <p className="mt-1">
@@ -133,7 +133,7 @@ export function BuyPanel({ product }: { product: ProductDetail }) {
           </Tabular>
         </p>
         {!isCount && (
-          <p className="mt-1 text-xs text-ivory/46">
+          <p className="mt-1 text-xs text-ivory/58">
             Charged on the {billedLabel} weight you choose below.
           </p>
         )}
@@ -238,7 +238,7 @@ export function BuyPanel({ product }: { product: ProductDetail }) {
         >
           Add to cart
         </Button>
-        <p className="mt-2 text-center text-xs text-ivory/46">{gateMessage}</p>
+        <p className="mt-2 text-center text-xs text-ivory/58">{gateMessage}</p>
       </div>
 
       <p className="sr-only">

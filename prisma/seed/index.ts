@@ -66,6 +66,14 @@ const LAYER_AGE_MONTHS: Record<string, number> = {
   "kaadai-mutta": 3,
 };
 
+const SPECIES_COPY: Record<ProductSeed["species"], string> = {
+  GOAT: "goat",
+  LAMB: "lamb",
+  COUNTRY_CHICKEN: "country chicken",
+  BROILER: "broiler",
+  EGG: "eggs",
+};
+
 const FEED_NOTES: Record<string, string[]> = {
   KANNIVADI: ["Groundnut and millet stubble forage", "Native grain mix — kambu, cholam", "Neem and turmeric supplement"],
   MECHERI: ["Cauvery bank common grazing", "Seasonal rotation across four commons", "Herbal deworming — neem, vasambu"],
@@ -395,7 +403,10 @@ async function applySeed(today: IstDate, slotPlans: SlotPlan[], batchPlans: Batc
         productPricingBasis: product.pricingBasis,
         cutOptionId,
         isAvailable: compatible,
-        unavailableReason: compatible ? null : `Not offered for ${product.nameEn.toLowerCase()}`,
+        // Named by animal, not by product: "Not offered for broiler" is what a
+        // customer needs to know, and lowercasing a product name mid-sentence read
+        // like a bug ("Not offered for namakkal broiler — whole bird").
+        unavailableReason: compatible ? null : `Not offered for ${SPECIES_COPY[product.species]}`,
         sortOrder: cut.sortOrder,
       };
       await db.productCutOption.upsert({

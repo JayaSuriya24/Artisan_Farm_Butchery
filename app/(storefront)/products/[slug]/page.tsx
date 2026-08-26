@@ -77,7 +77,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 {product.batch === null ? "The farm" : `${product.batch.farmName}`}
               </h2>
               {product.batch !== null && (
-                <p className="mt-1 text-sm text-ivory/46">
+                <p className="mt-1 text-sm text-ivory/58">
                   {product.batch.village}, {product.batch.district} district
                 </p>
               )}
@@ -86,7 +86,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           )}
 
           <section className="mt-10 max-w-prose border-t border-steel-line pt-6">
-            <h2 className="text-xs font-medium uppercase tracking-[0.08em] text-ivory/46">What you are buying</h2>
+            <h2 className="text-xs font-medium uppercase tracking-[0.08em] text-ivory/58">What you are buying</h2>
             <p className="mt-2 leading-relaxed text-ivory/72">{BASIS_EXPLAINERS[product.pricingBasis]}</p>
           </section>
         </div>

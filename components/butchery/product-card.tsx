@@ -20,7 +20,7 @@ export function ProductCard({ product }: { product: CatalogCard }) {
 
   return (
     <article className="group relative flex flex-col rounded-[4px] border border-steel-line bg-steel/40 p-5 transition-colors duration-150 hover:border-ivory/30">
-      <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-ivory/46">
+      <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-ivory/58">
         {SPECIES_LABELS[product.species]}
       </p>
 
@@ -34,18 +34,18 @@ export function ProductCard({ product }: { product: CatalogCard }) {
       <p className="mt-3 flex-1 text-sm leading-relaxed text-ivory/72">{product.shortDescription}</p>
 
       {product.farmName !== null && (
-        <p className="mt-4 text-xs text-ivory/46">
+        <p className="mt-4 text-xs text-ivory/58">
           {product.farmName}, {product.village}
         </p>
       )}
 
       <div className="mt-3 flex items-baseline justify-between gap-3 border-t border-steel-line pt-3">
         <Tabular className="text-base text-ivory">{price}</Tabular>
-        <span className="text-xs text-ivory/46">{basis}</span>
+        <span className="text-xs text-ivory/58">{basis}</span>
       </div>
 
       {!product.hasCurrentBatch && (
-        <p className="mt-2 text-xs text-ivory/46">Between batches — no current lot.</p>
+        <p className="mt-2 text-xs text-ivory/58">Between batches — no current lot.</p>
       )}
     </article>
   );

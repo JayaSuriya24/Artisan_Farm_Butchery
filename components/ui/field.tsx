@@ -2,7 +2,7 @@ import type { ComponentPropsWithoutRef, ReactNode } from "react";
 
 export function Label({ children, htmlFor }: { children: ReactNode; htmlFor?: string }) {
   return (
-    <label htmlFor={htmlFor} className="block text-xs font-medium uppercase tracking-[0.08em] text-ivory/46">
+    <label htmlFor={htmlFor} className="block text-xs font-medium uppercase tracking-[0.08em] text-ivory/58">
       {children}
     </label>
   );
@@ -15,7 +15,7 @@ export function Input({ invalid = false, className = "", ...props }: InputProps)
     <input
       aria-invalid={invalid || undefined}
       className={`h-11 w-full rounded-[2px] border bg-steel px-3 text-base text-ivory placeholder:text-ivory/30 transition-colors duration-150 ${
-        invalid ? "border-danger" : "border-steel-line focus:border-ivory/50"
+        invalid ? "border-danger" : "border-control-line focus:border-ivory/70"
       } ${className}`}
       {...props}
     />
@@ -33,5 +33,5 @@ export function FieldError({ children, id }: { children: ReactNode; id?: string 
 }
 
 export function Hint({ children }: { children: ReactNode }) {
-  return <p className="mt-2 text-sm text-ivory/46">{children}</p>;
+  return <p className="mt-2 text-sm text-ivory/58">{children}</p>;
 }

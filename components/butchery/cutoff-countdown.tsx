@@ -38,7 +38,7 @@ export function CutoffCountdown({ startMs, label }: { startMs: number; label: st
       <span className="sr-only">
         {parts.hours} hours and {parts.minutes} minutes
       </span>
-      {label !== null && <span className="text-ivory/46"> · {label}</span>}
+      {label !== null && <span className="text-ivory/58"> · {label}</span>}
     </p>
   );
 }

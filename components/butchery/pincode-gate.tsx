@@ -69,14 +69,14 @@ export function PincodeGate({ compact = false }: { compact?: boolean }) {
       <button
         type="button"
         onClick={clear}
-        className="flex items-center gap-2 rounded-[2px] border border-steel-line px-3 py-1.5 text-xs text-ivory/72 transition-colors duration-150 hover:border-ivory/50 hover:text-ivory"
+        className="flex items-center gap-2 rounded-[2px] border border-control-line px-3 py-1.5 text-xs text-ivory/72 transition-colors duration-150 hover:border-ivory/70 hover:text-ivory"
       >
         <span
           className={`h-1.5 w-1.5 rounded-full ${settled.status === "SERVICEABLE" ? "bg-ivory/60" : "bg-danger"}`}
           aria-hidden
         />
         <Tabular>{settled.pincode}</Tabular>
-        <span className="text-ivory/46">change</span>
+        <span className="text-ivory/58">change</span>
       </button>
     );
   }
@@ -107,7 +107,7 @@ export function PincodeGate({ compact = false }: { compact?: boolean }) {
       </div>
       <FieldError id={errorId}>{error}</FieldError>
       {!compact && (
-        <p className="mt-2 text-sm text-ivory/46">
+        <p className="mt-2 text-sm text-ivory/58">
           Browse everything either way. We only need this before you add to the cart.
         </p>
       )}
@@ -127,7 +127,7 @@ function ResolvedPanel({ result, onChange }: { result: PincodeResult; onChange: 
           <button
             type="button"
             onClick={onChange}
-            className="shrink-0 text-xs text-ivory/46 underline underline-offset-4 transition-colors duration-150 hover:text-ivory"
+            className="shrink-0 text-xs text-ivory/58 underline underline-offset-4 transition-colors duration-150 hover:text-ivory"
           >
             Change
           </button>
@@ -135,31 +135,31 @@ function ResolvedPanel({ result, onChange }: { result: PincodeResult; onChange: 
 
         <dl className="mt-3 space-y-1.5 text-sm">
           <div className="flex justify-between gap-4">
-            <dt className="text-ivory/46">From</dt>
+            <dt className="text-ivory/58">From</dt>
             <dd className="text-ivory/72">{result.hubName}</dd>
           </div>
           <div className="flex justify-between gap-4">
-            <dt className="text-ivory/46">Transit</dt>
+            <dt className="text-ivory/58">Transit</dt>
             <dd className="text-ivory/72">
               <Tabular>{result.transitMinutes} min</Tabular> from the hub
             </dd>
           </div>
           <div className="flex justify-between gap-4">
-            <dt className="text-ivory/46">Next window</dt>
+            <dt className="text-ivory/58">Next window</dt>
             <dd className="text-right text-ivory/72">
               {result.nextSlot === null ? (
                 "No window open right now"
               ) : (
                 <>
                   {result.nextSlot.label}
-                  <span className="block text-xs text-ivory/46">Order by {result.nextSlot.cutoffLabel}</span>
+                  <span className="block text-xs text-ivory/58">Order by {result.nextSlot.cutoffLabel}</span>
                 </>
               )}
             </dd>
           </div>
           {!result.codEnabled && (
             <div className="flex justify-between gap-4">
-              <dt className="text-ivory/46">Payment</dt>
+              <dt className="text-ivory/58">Payment</dt>
               <dd className="text-ivory/72">Prepaid only in this area</dd>
             </div>
           )}
@@ -209,13 +209,13 @@ function NotServiceable({ result, onChange }: { result: PincodeResult & { status
         <button
           type="button"
           onClick={onChange}
-          className="shrink-0 text-xs text-ivory/46 underline underline-offset-4 transition-colors duration-150 hover:text-ivory"
+          className="shrink-0 text-xs text-ivory/58 underline underline-offset-4 transition-colors duration-150 hover:text-ivory"
         >
           Change
         </button>
       </div>
 
-      <p className="mt-2 text-sm text-ivory/46">
+      <p className="mt-2 text-sm text-ivory/58">
         Every product and every farm is still yours to read. Only delivery is limited, and only for now.
       </p>
 

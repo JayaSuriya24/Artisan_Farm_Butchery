@@ -30,10 +30,10 @@ export function WeightDial({
   return (
     <div>
       <div className="flex items-baseline justify-between gap-3">
-        <label htmlFor="weight-dial" className="text-xs font-medium uppercase tracking-[0.08em] text-ivory/46">
+        <label htmlFor="weight-dial" className="text-xs font-medium uppercase tracking-[0.08em] text-ivory/58">
           Weight
         </label>
-        <span className="text-xs text-ivory/46">{basisLabel}</span>
+        <span className="text-xs text-ivory/58">{basisLabel}</span>
       </div>
 
       <div className="mt-2 flex items-stretch gap-2">
@@ -42,14 +42,14 @@ export function WeightDial({
           onClick={() => onChange(clamp(value - stepG))}
           disabled={value <= minG}
           aria-label={`Decrease by ${stepG} grams`}
-          className="h-12 w-12 shrink-0 rounded-[2px] border border-steel-line text-lg text-ivory transition-colors duration-150 hover:border-ivory/50 disabled:cursor-not-allowed disabled:text-ivory/25 disabled:hover:border-steel-line"
+          className="h-12 w-12 shrink-0 rounded-[2px] border border-control-line text-lg text-ivory transition-colors duration-150 hover:border-ivory/70 disabled:cursor-not-allowed disabled:text-ivory/25 disabled:hover:border-control-line"
         >
           −
         </button>
 
         <output
           htmlFor="weight-dial"
-          className="flex flex-1 items-center justify-center rounded-[2px] border border-steel-line bg-steel"
+          className="flex flex-1 items-center justify-center rounded-[2px] border border-control-line bg-steel"
         >
           <Tabular className="text-2xl font-medium text-ivory">{formatGrams(value)}</Tabular>
         </output>
@@ -59,7 +59,7 @@ export function WeightDial({
           onClick={() => onChange(clamp(value + stepG))}
           disabled={value >= maxG}
           aria-label={`Increase by ${stepG} grams`}
-          className="h-12 w-12 shrink-0 rounded-[2px] border border-steel-line text-lg text-ivory transition-colors duration-150 hover:border-ivory/50 disabled:cursor-not-allowed disabled:text-ivory/25 disabled:hover:border-steel-line"
+          className="h-12 w-12 shrink-0 rounded-[2px] border border-control-line text-lg text-ivory transition-colors duration-150 hover:border-ivory/70 disabled:cursor-not-allowed disabled:text-ivory/25 disabled:hover:border-control-line"
         >
           +
         </button>
@@ -77,7 +77,7 @@ export function WeightDial({
         className="mt-3 h-1 w-full cursor-pointer appearance-none rounded-[1px] bg-steel-line accent-[color:var(--color-burgundy)]"
       />
 
-      <div className="mt-1 flex justify-between text-[11px] text-ivory/46">
+      <div className="mt-1 flex justify-between text-[11px] text-ivory/58">
         <Tabular>{formatGrams(minG)}</Tabular>
         <Tabular>{formatGrams(maxG)}</Tabular>
       </div>

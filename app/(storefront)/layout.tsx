@@ -40,7 +40,7 @@ export default function StorefrontLayout({ children }: { children: React.ReactNo
       <CartDrawer />
 
       <footer className="mt-24 border-t border-steel-line">
-        <div className="mx-auto max-w-6xl px-4 py-10 text-sm text-ivory/46 sm:px-6">
+        <div className="mx-auto max-w-6xl px-4 py-10 text-sm text-ivory/58 sm:px-6">
           <p>Single-origin meat from named Tamil Nadu farms. Delivered across Chennai before nine.</p>
         </div>
       </footer>

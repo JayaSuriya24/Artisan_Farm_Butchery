@@ -25,7 +25,7 @@ export function QuantityStepper({
 
   return (
     <div>
-      <label htmlFor="quantity-stepper" className="text-xs font-medium uppercase tracking-[0.08em] text-ivory/46">
+      <label htmlFor="quantity-stepper" className="text-xs font-medium uppercase tracking-[0.08em] text-ivory/58">
         Quantity
       </label>
 
@@ -35,12 +35,12 @@ export function QuantityStepper({
           onClick={() => onChange(clamp(value - step))}
           disabled={value <= min}
           aria-label={`Remove ${step} ${unitLabel}s`}
-          className="h-12 w-12 shrink-0 rounded-[2px] border border-steel-line text-lg text-ivory transition-colors duration-150 hover:border-ivory/50 disabled:cursor-not-allowed disabled:text-ivory/25 disabled:hover:border-steel-line"
+          className="h-12 w-12 shrink-0 rounded-[2px] border border-control-line text-lg text-ivory transition-colors duration-150 hover:border-ivory/70 disabled:cursor-not-allowed disabled:text-ivory/25 disabled:hover:border-control-line"
         >
           −
         </button>
 
-        <div className="flex flex-1 items-center justify-center rounded-[2px] border border-steel-line bg-steel">
+        <div className="flex flex-1 items-center justify-center rounded-[2px] border border-control-line bg-steel">
           <Tabular className="text-2xl font-medium text-ivory">{value}</Tabular>
           <span className="ml-2 text-sm text-ivory/72">
             {unitLabel}
@@ -53,7 +53,7 @@ export function QuantityStepper({
           onClick={() => onChange(clamp(value + step))}
           disabled={value >= max}
           aria-label={`Add ${step} ${unitLabel}s`}
-          className="h-12 w-12 shrink-0 rounded-[2px] border border-steel-line text-lg text-ivory transition-colors duration-150 hover:border-ivory/50 disabled:cursor-not-allowed disabled:text-ivory/25 disabled:hover:border-steel-line"
+          className="h-12 w-12 shrink-0 rounded-[2px] border border-control-line text-lg text-ivory transition-colors duration-150 hover:border-ivory/70 disabled:cursor-not-allowed disabled:text-ivory/25 disabled:hover:border-control-line"
         >
           +
         </button>

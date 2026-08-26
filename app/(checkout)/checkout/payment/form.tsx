@@ -111,7 +111,7 @@ export function PaymentForm() {
   return (
     <form onSubmit={submit} noValidate className="space-y-8">
       <section>
-        <h2 className="text-xs font-medium uppercase tracking-[0.08em] text-ivory/46">Order total</h2>
+        <h2 className="text-xs font-medium uppercase tracking-[0.08em] text-ivory/58">Order total</h2>
         <dl className="mt-3 space-y-1.5 text-sm" aria-live="polite">
           <div className="flex justify-between gap-4 text-ivory/72">
             <dt>Subtotal</dt>
@@ -137,13 +137,13 @@ export function PaymentForm() {
       </section>
 
       <fieldset className="border-0 p-0">
-        <legend className="text-xs font-medium uppercase tracking-[0.08em] text-ivory/46">How would you like to pay?</legend>
+        <legend className="text-xs font-medium uppercase tracking-[0.08em] text-ivory/58">How would you like to pay?</legend>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           {METHODS.map((option) => (
             <label
               key={option.code}
               className={`cursor-pointer rounded-[2px] border p-3 transition-colors duration-150 ${
-                method === option.code ? "border-burgundy bg-burgundy-quiet" : "border-steel-line bg-steel hover:border-ivory/40"
+                method === option.code ? "border-burgundy-line bg-burgundy-quiet" : "border-control-line bg-steel hover:border-ivory/70"
               }`}
             >
               <span className="flex items-center gap-2">
@@ -157,7 +157,7 @@ export function PaymentForm() {
                 />
                 <span className="text-sm font-medium text-ivory">{option.label}</span>
               </span>
-              <span className="mt-1 block pl-6 text-xs text-ivory/46">{option.note}</span>
+              <span className="mt-1 block pl-6 text-xs text-ivory/58">{option.note}</span>
             </label>
           ))}
         </div>
@@ -166,7 +166,7 @@ export function PaymentForm() {
       {method === "COD" && (
         <section className="rounded-[2px] border border-steel-line bg-steel p-4">
           <Label htmlFor={otpId}>Verify your number</Label>
-          <p className="mt-1 text-sm text-ivory/46">
+          <p className="mt-1 text-sm text-ivory/58">
             Cash orders need a verified mobile number before the butchery starts cutting.
           </p>
           <div className="mt-3 flex items-start gap-2">
@@ -218,7 +218,7 @@ export function PaymentForm() {
         <Button type="submit" size="lg" disabled={pending || quote === null || !accepts}>
           {pending ? "Placing your order" : `Place order${quote === null ? "" : ` · ${formatPaise(quote.totalPaise)}`}`}
         </Button>
-        <p className="mt-2 text-xs text-ivory/46">
+        <p className="mt-2 text-xs text-ivory/58">
           No card is charged in this build. Payment is mocked behind a provider interface.
         </p>
       </div>

@@ -281,3 +281,32 @@ launch if one band across the catalogue is wanted.
 ### Lamb offal — deliberately absent
 Offal products cover goat and country chicken. Mecheri flocks are smaller and the volume
 looked thin for a third line. Say if lamb offal should exist.
+
+---
+
+## Phase 8 notes
+
+### OQ-20 — The Phase 0 contrast figures were estimates, and ten were wrong · RESOLVED
+`docs/PHASE-0-PLAN.md` §3.1 quoted ratios I had not computed. `scripts/check-contrast.mjs`
+now computes all 21 pairs and runs inside `pnpm lint`. Ten failed on first run:
+
+| Pair | Was | Now |
+| --- | --- | --- |
+| tertiary text on steel | 3.84 | 5.13 (alpha 46% → 58%) |
+| tertiary text on slate | 4.34 | 6.21 |
+| error text on steel | 2.83 | 4.56 (`--color-danger` lightened) |
+| error text on slate | 3.90 | 6.29 |
+| cold-blue on kraft | 2.81 | 4.56 (`--color-cold-blue-ink`) |
+| passport labels on kraft | 3.97 | 4.67 (alpha 66% → 72%) |
+| control borders on steel | 1.35 | 3.02 (`--color-control-line`) |
+| control borders on slate | 1.86 | 4.16 |
+| selected-state border | 1.81 | 3.74 (`--color-burgundy-line`) |
+| lab seal on kraft | 2.45 | 3.04 (`--color-stamp-gold` darkened) |
+
+The hairline `--color-steel-line` was deliberately kept at 1.35:1 and is not checked
+against 3:1. WCAG 1.4.11 governs borders that identify a control; dividers and section
+rules are decoration. Splitting the token kept the design quiet where it could be and
+made it legible where it had to be.
+
+### OQ-15 — still the only thing blocking a complete build
+The six Tamil terms for `FAT_TRIM` and `BONE_RATIO`. Everything else is shipped.

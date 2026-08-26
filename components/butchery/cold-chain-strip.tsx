@@ -48,12 +48,12 @@ export function ColdChainStrip({
         {/* The rail is the whole plausible range; the band is where this batch is held. */}
         <div className="absolute inset-x-0 top-3 h-[3px] rounded-[1px] bg-[color:var(--color-kraft-shade)]" />
         <div
-          className="absolute top-3 h-[3px] rounded-[1px] bg-cold-blue/35"
+          className="absolute top-3 h-[3px] rounded-[1px] bg-cold-blue-ink/35"
           style={{ left: `${bandLeft}%`, width: `${bandWidth}%` }}
         />
         {currentC !== null && (
           <span
-            className="absolute top-1 h-[19px] w-[3px] -translate-x-1/2 rounded-[1px] bg-cold-blue"
+            className="absolute top-1 h-[19px] w-[3px] -translate-x-1/2 rounded-[1px] bg-cold-blue-ink"
             style={{ left: `${position(currentC)}%` }}
             aria-hidden
           />
@@ -64,7 +64,7 @@ export function ColdChainStrip({
         <p className="text-[13px] text-[color:var(--ink-on-kraft-quiet)]">Reading pending</p>
       ) : (
         <p className="text-[13px] text-[color:var(--ink-on-kraft-quiet)]">
-          <span className="tabular font-medium text-cold-blue">{formatTenthsC(currentC)}</span>
+          <span className="tabular font-medium text-cold-blue-ink">{formatTenthsC(currentC)}</span>
           {inBand ? " — inside the band" : " — outside the band"}
           {recordedAt !== null && (
             <>

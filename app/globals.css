@@ -17,7 +17,13 @@
   /* Surfaces and ink */
   --color-slate-black: #14161a;
   --color-steel: #2b3138;
+  /* Hairlines and dividers. Decorative, so exempt from the 3:1 UI-component rule. */
   --color-steel-line: #3d454e;
+  /* Anything whose border IDENTIFIES a control — inputs, option cards, slot cards.
+     WCAG 1.4.11 wants 3:1 against the adjacent ground, and #3d454e is 1.35:1 on
+     steel, so a quiet hairline is not enough there. Verified by
+     scripts/check-contrast.mjs. */
+  --color-control-line: #727a83;
   --color-steel-raised: #333b43;
   --color-kraft: #ede4d3;
   --color-kraft-shade: #ddd1ba;
@@ -28,11 +34,19 @@
   --color-burgundy: #7a2231;
   --color-burgundy-hover: #8e2a3b;
   --color-burgundy-quiet: #2a1519;
-  --color-danger: #c0523f;
+  /* The selected-state border. Brand burgundy is 1.81:1 on slate and cannot carry a
+     state on its own; this clears 3:1 on every ground it sits against. */
+  --color-burgundy-line: #d14a60;
+  /* Lightened from #c0523f, which was 2.83:1 on steel — an error message has to be
+     legible above all else. */
+  --color-danger: #fa6b52;
 
   /* Semantic only */
   --color-cold-blue: #4e90ae;
-  --color-stamp-gold: #b08d57;
+  /* The same semantic colour, dark enough to read on kraft (2.81:1 -> 4.56:1). */
+  --color-cold-blue-ink: #3a6c82;
+  /* Darkened from #b08d57 for legibility on kraft. */
+  --color-stamp-gold: #9d7d4d;
 
   /* Type. Fraunces is variable on an optical-size axis, so one family covers a
      56px hero and a 20px product name without the small sizes going spindly.
@@ -59,9 +73,9 @@
 :root {
   --ink-primary: var(--color-ivory);
   --ink-secondary: rgb(247 244 238 / 0.72);
-  --ink-tertiary: rgb(247 244 238 / 0.46);
+  --ink-tertiary: rgb(247 244 238 / 0.58);
   --ink-on-kraft: var(--color-kraft-ink);
-  --ink-on-kraft-quiet: rgb(58 49 40 / 0.66);
+  --ink-on-kraft-quiet: rgb(58 49 40 / 0.72);
 
   color-scheme: dark;
 }
