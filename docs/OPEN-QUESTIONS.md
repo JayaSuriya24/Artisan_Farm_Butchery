@@ -177,3 +177,39 @@ decision that those two groups stay English.
 ### OQ-16 — Delivery fee and minimum order value · ASSUMED (carried from OQ-6)
 Still unanswered. Proceeding on flat ₹49, waived above ₹1,500 subtotal, no minimum, all as
 config constants.
+
+---
+
+## Phase 2 notes
+
+### OQ-9 — `EERAL_BOTI` seeded as specified, and it prices wrongly · BLOCKING before launch
+Still unanswered, so it is seeded verbatim: a `CULINARY_STYLE` option at 10000 bps,
+compatible with goat, lamb and country chicken. The consequence is now concrete and
+visible in the catalogue — selecting Eeral & boti on a 1 kg Salem Black curry share
+bills ₹920 for 1 kg of liver and offal at carcass prices, because a 100 % yield with no
+price of its own is what the spec describes.
+
+That is a live mispricing, not a modelling nicety. Three ways out:
+(a) give the option its own per-kg price rather than a yield — the schema would need a
+`pricePerKgOverridePaise` on `CutOption`; (b) make it a separate `Product` per species,
+which is how a butcher actually sells offal and my recommendation; (c) drop it from the
+style group entirely. Changing it later is a seed edit, not a migration, under (b) or (c).
+
+### OQ-15 (extended) — Tamil product names
+`Product.nameTa` is required by §4, so the fourteen products carry Tamil names. These use
+ordinary vocabulary — ஆட்டுக்கறி, நாட்டுக்கோழி, காடை முட்டை — rather than the fixed
+culinary-cut terms, so the risk is lower than inventing a cut name. They should still be
+read by a Tamil speaker before launch. Two I am least sure of: **ஆட்டு முன்னங்கால்** for
+mutton shoulder and **முதிர்ந்த நாட்டுக்கோழி** for the mature soup hen.
+
+### OQ-17 — Egg cold chain is not the meat cold chain · DECIDED, confirm
+§6 and §7 describe a 2–4 °C band. Eggs are not held at 2–4 °C; they are held around
+8–15 °C, and refrigerating them at meat temperature causes condensation on the shell when
+they come out. The three egg products therefore carry an 80–150 (8.0–15.0 °C) band and the
+passport renders whatever band the batch holds rather than a hardcoded 2–4 °C. Say if you
+would rather show one band across the whole catalogue.
+
+### OQ-18 — Prices are plausible, not quoted · BLOCKING before launch
+Every price in `prisma/seed/data/products.ts` is my estimate of Chennai boutique retail
+for 2026, in the same category as the yield factors of OQ-4. Nothing here came from the
+business.

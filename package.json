@@ -10,7 +10,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint .",
+    "lint": "eslint . && node scripts/lint-tokens.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -19,8 +19,9 @@
     "db:migrate": "prisma migrate dev",
     "db:generate": "prisma generate",
     "db:studio": "prisma studio",
-    "db:sample": "tsx prisma/sample-check.ts",
-    "db:seed": "tsx prisma/seed/index.ts"
+    "db:seed": "tsx prisma/seed/index.ts",
+    "lint:tokens": "node scripts/lint-tokens.mjs",
+    "db:verify": "tsx prisma/sample-check.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.0",
