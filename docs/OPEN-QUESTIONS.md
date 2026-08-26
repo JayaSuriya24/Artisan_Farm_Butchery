@@ -1,0 +1,118 @@
+# Open questions
+
+`BLOCKING` items must be answered before the phase named. `ASSUMED` items have a stated
+default I will proceed on if you say nothing — but the default is written down so it is
+visible, not silent.
+
+---
+
+## From your §9
+
+### OQ-1 — Pricing basis per species · BLOCKING Phase 1
+GROSS for country chicken and broiler, NET for goat and lamb, COUNT for eggs, as specified.
+Confirm this matches how the business actually quotes. It changes every displayed number.
+
+### OQ-2 — Weight variance policy · BLOCKING Phase 1
+±5% tolerance with a post-dispatch `weightAdjustmentPaise` line. Two sub-questions:
+(a) is 5% the real tolerance, and (b) can an overage be **charged**, or is the adjustment
+refund-only? Charging after the fact against a card the customer already authorised is a
+different consent problem from refunding, and it changes both the schema (does
+`weightAdjustmentPaise` need a sign constraint?) and the confirmation-page copy.
+
+### OQ-3 — Pincode list · SOFT-BLOCKING Phase 2
+The 21 pincodes in §3.5 are your best guess at hub assignment, and I have not verified them
+against real serviceability. I will seed them as given and mark the seed file with a
+`// UNVERIFIED — see OQ-3` header so nobody mistakes it for business truth. Flag before
+production.
+
+### OQ-4 — Yield factors · BLOCKING Phase 1
+The bps values are plausible, not measured. I will seed them as given, but they should come
+from the butchery's actual yield data before launch. Confirm you want them stored per
+`CutOption` row (editable data) rather than as code constants — I plan on data, so a
+correction later is a seed update and not a deploy.
+
+### OQ-5 — Cold-chain temperature · BLOCKING Phase 1 and Phase 5
+Is the reading (a) a live feed, (b) a per-batch recorded value logged at dressing/dispatch,
+or (c) a static compliance claim of "2–4°C"? The component design differs materially:
+(a) needs a polling endpoint and a stale-data state, (b) needs `currentTempC` +
+`tempRecordedAt` on `Batch` and reads as a measurement, (c) is a band with no reading and
+the §7 criterion "current reading inside it" cannot be met honestly. I will not fabricate
+a reading, so this decides the schema.
+
+---
+
+## Found while reading the spec closely
+
+### OQ-6 — Delivery fee, minimum order, and tax · BLOCKING Phase 1
+Nothing in the spec defines an order total beyond line items. Three gaps:
+- **Delivery fee** — flat, per-hub, free above a threshold, or none?
+- **Minimum order value** — any? If yes, is it enforced at cart or at checkout?
+- **GST** — fresh unbranded meat is exempt in India, but pre-packaged and labelled meat
+  attracts 5%. We wrap, label and batch-stamp every item, which is closer to the taxable
+  reading than the exempt one. This is a tax-position question, not an engineering one, and
+  I am not qualified to decide it. Tell me: no tax line, or a 5% line?
+
+`Order` needs `subtotalPaise` / `deliveryFeePaise` / `taxPaise` / `totalPaise` either way —
+I will add all four and set the unused ones to 0 rather than migrate later.
+
+### OQ-7 — What the yield chain applies to for NET-basis products · BLOCKING Phase 1
+This one changes every number on every mutton page, and I think the spec is genuinely
+ambiguous. §3.2 defines NET as "customer chooses **dressed** weight, pays on that weight",
+and separately gives `netG = grossG × yields`.
+
+For a GROSS product that is clear: choose 1000 g uncleaned, pay for 1000 g, receive ~720 g.
+
+For mutton, "dressed weight" is already post-dressing — so does the cut yield then apply
+*below* it (choose 1000 g dressed, pay for 1000 g, receive ~820 g after a kuzhambu cut), or
+is the chosen 1000 g the **delivered** weight and we cut from a larger piece to land there?
+The word "net" is doing two different jobs in the same section.
+
+**My proposal:** the chosen weight is always the input to the yield chain and always the
+weight billed; only the *label* changes — "1000 g uncleaned" for GROSS, "1000 g dressed" for
+NET. One code path, one formula, and the §3.2 readout stays honest in both cases. But this
+is your call, because the alternative reading means mutton prices are ~20% different.
+
+### OQ-8 — Are the per-kg add-ons charged on gross or net weight? · BLOCKING Phase 1
+`EXTRA_MARROW` is +₹40/kg and `BONELESS` is +₹120/kg. Per kg of which weight? On a 1000 g
+boneless chukka order the difference is ₹120 vs ₹42 — not a rounding argument.
+
+**My proposal:** charge add-ons on the **chosen (billed) weight**, same basis as the base
+price, because that is the number the customer selected and can see. Charging deboning on
+the delivered weight means the surcharge shrinks as the yield drops, which inverts the
+labour it is meant to price.
+
+### OQ-9 — Is `EERAL_BOTI` a cut style or its own product? · BLOCKING Phase 1
+It sits in `CULINARY_STYLE` with a 10000 bps yield, but the note says "sold separately".
+Those don't reconcile: as a style on a goat product, selecting it means the customer buys
+1 kg of goat and receives 1 kg of liver and offal, which is not what a butcher would sell.
+
+Options: (a) it's a `CULINARY_STYLE` option and the note just means it's priced differently
+— then it needs its own per-kg price, not a yield; (b) it's really a separate `Product` per
+species and doesn't belong in the style group; (c) it's an add-on, not a style. I'd model it
+as (b), but it's a merchandising decision, so I'm not choosing.
+
+### OQ-10 — The Tamil label for `EERAL_BOTI` looks wrong · BLOCKING Phase 2
+§3.3 gives **ஈரல், பொடி** for "Eeral & boti". **பொடி** (*podi*) means *powder*. Offal/boti in
+Tamil culinary use is **பொட்டி** (*potti*). As written the tag reads "liver, powder", which
+is exactly the tell §6 warns about — the sign that nobody who reads Tamil looked at the page.
+
+Your spec says the Tamil terms are fixed and that I must ask rather than transliterate, so I
+am asking rather than fixing it. Confirm **ஈரல், பொட்டி**, or give me the term you want.
+All five other labels check out and I will use them verbatim.
+
+### OQ-11 — Do standard slots also run on Sunday morning? · BLOCKING Phase 3
+The Sunday Morning Feast is 06:00–08:30, which overlaps both standard windows. On a Saturday
+evening, does the customer see three Sunday slots or one? Two readings:
+(a) Sunday has **only** the Feast slot (my assumption — it reads like a distinct occasion
+with its own capacity and its own earlier cutoff), or (b) all three run and the Feast is an
+additional premium option. The 20:00 vs 21:00 cutoff split makes (a) more likely, since two
+different cutoffs for the same morning is a support burden.
+
+### OQ-12 — Phone verification scope · ASSUMED
+§4 ties `phoneVerifiedAt` to COD only. **Assumption:** UPI/card/netbanking skip OTP; only COD
+requires it. Say so if you want OTP on every order.
+
+### OQ-13 — Notify-me capture destination · ASSUMED
+The pincode guard's notify-me has nowhere specified to go. **Assumption:** it writes a
+`NotificationEvent` row (type `PINCODE_WAITLIST`, carrying pincode + phone) rather than a new
+model, since §2 already routes all notification intents there and §5 forbids scope invention.
