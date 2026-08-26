@@ -61,6 +61,17 @@ Yield chain — cut options compose multiplicatively (bps, 7500 = 75%):
 netG = chosenG x (styleYield/10000) x (trimYield/10000) x (boneYield/10000)
 ```
 
+**Resolved (OQ-7):** the chosen weight is the input to the yield chain and the weight
+billed, for **both** GROSS and NET. One formula, one code path. Only the label differs —
+"1000 g uncleaned" for poultry, "1000 g dressed" for mutton.
+
+**Resolved (OQ-8):** per-kg cut add-ons are charged on the **chosen (billed) weight**, the
+same basis as the base price — never on the delivered net weight.
+
+**Resolved (OQ-6):** **no tax line.** Goods are treated as fresh meat, GST-exempt.
+`Order.taxPaise` exists and stays 0, rate held as one config constant. Delivery fee assumed
+flat Rs 49, waived above Rs 1,500 subtotal, no minimum order — config constants, revisable.
+
 Both numbers are always shown, labelled without euphemism:
 *"You pay for 1000 g uncleaned. You receive approx. 720 g cleaned, cut and packed."*
 Never show only one.
@@ -144,6 +155,9 @@ Models: `Hub`, `PincodeArea`, `Farm`, `Product`, `CutOption`, `ProductCutOption`
   `dressedAt`, `coldChainMinC`/`coldChainMaxC`, `labCertNumber`, `antibioticResidue`
   (`NONE_DETECTED`), `certifiedAt`, `sellableUntil`. Product page shows the current batch;
   expired batches remain queryable for past orders.
+  **Resolved (OQ-5):** the cold-chain reading is a **per-batch recorded value** — `currentTempC`
+  (Int, tenths of a degree: 31 = 3.1 C) + `tempRecordedAt`. No live feed. If null, the strip
+  shows the band with no marker and reads "reading pending". It never invents a value.
 - `OrderItem` **snapshots** everything: product name, unit price, each selected cut's code +
   label + price delta, computed gross and estimated net. Never join to live
   `Product`/`CutOption` to render a historical order.

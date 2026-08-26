@@ -31,19 +31,38 @@ from the butchery's actual yield data before launch. Confirm you want them store
 `CutOption` row (editable data) rather than as code constants — I plan on data, so a
 correction later is a seed update and not a deploy.
 
-### OQ-5 — Cold-chain temperature · BLOCKING Phase 1 and Phase 5
+### OQ-5 — Cold-chain temperature · **RESOLVED 2026-08-25**
+**Answer: (b) per-batch recorded value.** `Batch` gains `currentTempC` (Int, tenths of a
+degree, e.g. 31 = 3.1°C — same integer discipline as paise) and `tempRecordedAt`. The
+passport strip renders the 2–4°C band with the recorded reading plotted inside it and the
+recording time beside it. If `currentTempC` is null the strip shows the band with no marker
+and the label "reading pending" — it never invents a value.
+
+<details><summary>original question</summary>
+
 Is the reading (a) a live feed, (b) a per-batch recorded value logged at dressing/dispatch,
 or (c) a static compliance claim of "2–4°C"? The component design differs materially:
 (a) needs a polling endpoint and a stale-data state, (b) needs `currentTempC` +
 `tempRecordedAt` on `Batch` and reads as a measurement, (c) is a band with no reading and
 the §7 criterion "current reading inside it" cannot be met honestly. I will not fabricate
 a reading, so this decides the schema.
+</details>
 
 ---
 
 ## Found while reading the spec closely
 
-### OQ-6 — Delivery fee, minimum order, and tax · BLOCKING Phase 1
+### OQ-6 — Delivery fee, minimum order, and tax · **PARTLY RESOLVED 2026-08-25**
+**Tax answered: no tax line.** Goods treated as fresh meat, GST-exempt. `Order.taxPaise`
+still exists and stays 0, with the rate held as a single config constant so a reversal is a
+one-line change rather than a migration; no tax row renders while the rate is 0.
+
+**Still open — delivery fee and minimum order.** ASSUMED default until you say otherwise:
+flat ₹49 delivery, waived above ₹1,500 subtotal, no minimum order value. Both live as
+config constants, not magic numbers.
+
+<details><summary>original question</summary>
+
 Nothing in the spec defines an order total beyond line items. Three gaps:
 - **Delivery fee** — flat, per-hub, free above a threshold, or none?
 - **Minimum order value** — any? If yes, is it enforced at cart or at checkout?
@@ -54,8 +73,15 @@ Nothing in the spec defines an order total beyond line items. Three gaps:
 
 `Order` needs `subtotalPaise` / `deliveryFeePaise` / `taxPaise` / `totalPaise` either way —
 I will add all four and set the unused ones to 0 rather than migrate later.
+</details>
 
-### OQ-7 — What the yield chain applies to for NET-basis products · BLOCKING Phase 1
+### OQ-7 — What the yield chain applies to for NET-basis products · **RESOLVED 2026-08-25**
+**Answer: the chosen weight is the input to the yield chain and the weight billed, for both
+GROSS and NET.** One formula, one code path. Only the label differs: "1000 g uncleaned" for
+poultry, "1000 g dressed" for mutton. The §3.2 readout stays honest in both cases.
+
+<details><summary>original question</summary>
+
 This one changes every number on every mutton page, and I think the spec is genuinely
 ambiguous. §3.2 defines NET as "customer chooses **dressed** weight, pays on that weight",
 and separately gives `netG = grossG × yields`.
@@ -72,14 +98,20 @@ weight billed; only the *label* changes — "1000 g uncleaned" for GROSS, "1000 
 NET. One code path, one formula, and the §3.2 readout stays honest in both cases. But this
 is your call, because the alternative reading means mutton prices are ~20% different.
 
-### OQ-8 — Are the per-kg add-ons charged on gross or net weight? · BLOCKING Phase 1
+### OQ-8 — Are the per-kg add-ons charged on gross or net weight? · **RESOLVED 2026-08-25**
+**Answer: on the chosen (billed) weight**, the same basis as the base price. A 1000 g
+boneless order carries the full ₹120 regardless of yield.
+
+<details><summary>original question</summary>
+
 `EXTRA_MARROW` is +₹40/kg and `BONELESS` is +₹120/kg. Per kg of which weight? On a 1000 g
-boneless chukka order the difference is ₹120 vs ₹42 — not a rounding argument.
+boneless chukka order (0.65 × 0.52 = 33.8% yield) the difference is ₹120 vs ₹41 — not a rounding argument.
 
 **My proposal:** charge add-ons on the **chosen (billed) weight**, same basis as the base
 price, because that is the number the customer selected and can see. Charging deboning on
 the delivered weight means the surcharge shrinks as the yield drops, which inverts the
 labour it is meant to price.
+</details>
 
 ### OQ-9 — Is `EERAL_BOTI` a cut style or its own product? · BLOCKING Phase 1
 It sits in `CULINARY_STYLE` with a 10000 bps yield, but the note says "sold separately".
